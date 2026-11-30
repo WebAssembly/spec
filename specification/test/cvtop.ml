@@ -6,7 +6,7 @@ open Util.Source
 
 (* Destination, source, operator: the 25 conversions in Wasm 1.0. Keep this
    explicit so the oracle is independent of the specification's side conditions. *)
-let valid_conversions = [
+let core_conversions = [
   "I32", "I64", "WRAP";
   "I64", "I32", "EXTEND S";
   "I64", "I32", "EXTEND U";
@@ -34,9 +34,28 @@ let valid_conversions = [
   "F64", "I64", "REINTERPRET";
 ]
 
+(* Saturating conversions were added in Wasm 2.0. Test their absence in 1.0
+   using the same operator matrix as for the later versions. *)
+let saturating_conversions = [
+  "I32", "F32", "TRUNC_SAT S";
+  "I32", "F32", "TRUNC_SAT U";
+  "I32", "F64", "TRUNC_SAT S";
+  "I32", "F64", "TRUNC_SAT U";
+  "I64", "F32", "TRUNC_SAT S";
+  "I64", "F32", "TRUNC_SAT U";
+  "I64", "F64", "TRUNC_SAT S";
+  "I64", "F64", "TRUNC_SAT U";
+]
+
+let valid_conversions = function
+  | "1.0" -> core_conversions
+  | "2.0" | "3.0" | "latest" -> core_conversions @ saturating_conversions
+  | version -> failwith ("add a conversion oracle for Wasm " ^ version)
+
 let types = ["I32"; "I64"; "F32"; "F64"]
 let operators = [
   "WRAP"; "EXTEND S"; "EXTEND U"; "TRUNC S"; "TRUNC U";
+  "TRUNC_SAT S"; "TRUNC_SAT U";
   "CONVERT S"; "CONVERT U"; "DEMOTE"; "PROMOTE"; "REINTERPRET";
 ]
 
@@ -88,8 +107,8 @@ let accepts frontend_env eval_env instruction =
   | Some exp' -> syntax_holds eval_env exp'
   | None -> false
 
-let () =
-  let directory = Sys.argv.(1) in
+let check_specification version directory =
+  let valid_conversions = valid_conversions version in
   let script =
     Sys.readdir directory
     |> Array.to_list
@@ -123,9 +142,28 @@ let () =
   (match List.rev !mismatches with
   | [] -> ()
   | first :: _ ->
-    failwith (Printf.sprintf "%d unexpected CVTOP results (%d accepted, %d rejected): %s"
-      (List.length !mismatches) !accepted !rejected first)
+    failwith (Printf.sprintf "Wasm %s: %d unexpected CVTOP results (%d accepted, %d rejected): %s"
+      version (List.length !mismatches) !accepted !rejected first)
   );
-  assert (!accepted = 25 && !rejected = 135);
-  Printf.printf "Wasm 1.0 CVTOP: %d legal combinations accepted, %d illegal combinations rejected\n"
-    !accepted !rejected
+  assert (!accepted = List.length valid_conversions);
+  assert (!accepted + !rejected = 192);
+  Printf.printf "Wasm %s CVTOP: %d legal combinations accepted, %d illegal combinations rejected\n%!"
+    version !accepted !rejected
+
+let () =
+  if Array.length Sys.argv <> 2 then
+    failwith "usage: cvtop.exe <specification-directory>";
+  let directory = Sys.argv.(1) in
+  let versions =
+    Sys.readdir directory
+    |> Array.to_list
+    |> List.filter (fun name -> String.starts_with ~prefix:"wasm-" name &&
+      Sys.is_directory (Filename.concat directory name))
+    |> List.sort String.compare
+  in
+  if versions = [] then
+    failwith "no wasm-* specification directories found";
+  List.iter (fun name ->
+    let version = String.sub name 5 (String.length name - 5) in
+    check_specification version (Filename.concat directory name)
+  ) versions
