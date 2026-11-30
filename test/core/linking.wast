@@ -422,6 +422,23 @@
 )
 (assert_return (invoke $Mt "call" (i32.const 7)) (i32.const 0))
 
+;; Functions stored before the failure still access their own instance.
+(assert_trap
+  (module
+    (table (import "Mt" "tab") 10 funcref)
+    (global $g i32 (i32.const 0x61))
+    (func $f (result i32)
+      (i32.add (global.get $g) (i32.load8_u (i32.const 0)))
+    )
+    (elem (i32.const 7) $f)
+    (memory 1)
+    (data (i32.const 0) "b")
+    (data (i32.const 0x10000) "d")  ;; out of bounds
+  )
+  "out of bounds memory access"
+)
+(assert_return (invoke $Mt "call" (i32.const 7)) (i32.const 0xc3))
+
 
 (module $Mtable_ex
   (type $t (func))
@@ -608,3 +625,67 @@
 
 (assert_return (invoke $Ms "get memory[0]") (i32.const 104))  ;; 'h'
 (assert_return (invoke $Ms "get table[0]") (i32.const 0xdead))
+
+
+;; Re-exports
+
+(module $Mr
+  (type $t (func (param i32)))
+  (func (export "func") (type $t))
+  (global (export "global") (ref null $t) (ref.null $t))
+  (table (export "table") 1 (ref null $t))
+  (tag (export "tag") (type $t))
+)
+(register "Mr" $Mr)
+
+;; The type indices of the re-exporting module differ from the ones of $Mr.
+(module $Nr
+  (type $u (func))
+  (type $t (func (param i32)))
+  (import "Mr" "func" (func (type $t)))
+  (import "Mr" "global" (global (ref null $t)))
+  (import "Mr" "table" (table 1 (ref null $t)))
+  (import "Mr" "tag" (tag (type $t)))
+  (export "func" (func 0))
+  (export "global" (global 0))
+  (export "table" (table 0))
+  (export "tag" (tag 0))
+)
+(register "Nr" $Nr)
+
+(module
+  (type $t (func (param i32)))
+  (import "Nr" "func" (func (type $t)))
+  (import "Nr" "global" (global (ref null $t)))
+  (import "Nr" "table" (table 1 (ref null $t)))
+  (import "Nr" "tag" (tag (type $t)))
+)
+
+(assert_unlinkable
+  (module
+    (type $u (func))
+    (import "Nr" "func" (func (type $u)))
+  )
+  "incompatible import type"
+)
+(assert_unlinkable
+  (module
+    (type $u (func))
+    (import "Nr" "global" (global (ref null $u)))
+  )
+  "incompatible import type"
+)
+(assert_unlinkable
+  (module
+    (type $u (func))
+    (import "Nr" "table" (table 1 (ref null $u)))
+  )
+  "incompatible import type"
+)
+(assert_unlinkable
+  (module
+    (type $u (func))
+    (import "Nr" "tag" (tag (type $u)))
+  )
+  "incompatible import type"
+)

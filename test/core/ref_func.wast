@@ -113,3 +113,10 @@
   (module (start $f) (func $f (drop (ref.func $f))))
   "undeclared function reference"
 )
+(assert_invalid
+  (module
+    (func $f (import "M" "f") (param i32) (result i32))
+    (func (drop (ref.func $f)))
+  )
+  "undeclared function reference"
+)

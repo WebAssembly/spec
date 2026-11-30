@@ -63,3 +63,37 @@
   )
   "incompatible import type"
 )
+
+(module
+  (type $t1 (sub (func)))
+  (type $t2 (sub $t1 (func)))
+  (tag (export "tag1") (type $t1))
+  (tag (export "tag2") (type $t2))
+)
+
+(register "N")
+
+(module
+  (type $t1 (sub (func)))
+  (type $t2 (sub $t1 (func)))
+  (tag (import "N" "tag1") (type $t1))
+  (tag (import "N" "tag2") (type $t2))
+)
+
+(assert_unlinkable
+  (module
+    (type $t1 (sub (func)))
+    (type $t2 (sub $t1 (func)))
+    (tag (import "N" "tag2") (type $t1))
+  )
+  "incompatible import type"
+)
+
+(assert_unlinkable
+  (module
+    (type $t1 (sub (func)))
+    (type $t2 (sub $t1 (func)))
+    (tag (import "N" "tag1") (type $t2))
+  )
+  "incompatible import type"
+)
