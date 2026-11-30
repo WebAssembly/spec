@@ -223,9 +223,11 @@ provided that <span class="math notranslate nohighlight">\(N = |t|\cdot M\)</spa
 <p>Numeric values can be <em>packed</em> into lanes of a specific <a class="reference internal" href="../syntax/instructions.html#syntax-lanetype"><span class="std std-ref">lane type</span></a> and vice versa:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}[t]{&#64;{}lcl&#64;{}l&#64;{}}
-{{\href{../exec/numerics.html#aux-packnum}{\mathrm{pack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathit{numtype}}}}(c) &amp; = &amp; c \\
+{{\href{../exec/numerics.html#aux-packnum}{\mathrm{pack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathsf{i}}}{{\href{../syntax/types.html#syntax-numtype}{\scriptstyle\kern-0.1emN}}}}(c) &amp; = &amp; c \\
+{{\href{../exec/numerics.html#aux-packnum}{\mathrm{pack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathsf{f}}}{{\href{../syntax/types.html#syntax-numtype}{\scriptstyle\kern-0.1emN}}}}(c) &amp; = &amp; c \\
 {{\href{../exec/numerics.html#aux-packnum}{\mathrm{pack}}}}_{{\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}}}(c) &amp; = &amp; {{\href{../exec/numerics.html#op-wrap}{\mathrm{wrap}}}}_{{|{\href{../syntax/types.html#aux-unpack}{\mathrm{unpack}}}({\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}})|}, {|{\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}}|}}(c) \\[0.8ex]
-{{\href{../exec/numerics.html#aux-unpacknum}{\mathrm{unpack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathit{numtype}}}}(c) &amp; = &amp; c \\
+{{\href{../exec/numerics.html#aux-unpacknum}{\mathrm{unpack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathsf{i}}}{{\href{../syntax/types.html#syntax-numtype}{\scriptstyle\kern-0.1emN}}}}(c) &amp; = &amp; c \\
+{{\href{../exec/numerics.html#aux-unpacknum}{\mathrm{unpack}}}}_{{\href{../syntax/types.html#syntax-numtype}{\mathsf{f}}}{{\href{../syntax/types.html#syntax-numtype}{\scriptstyle\kern-0.1emN}}}}(c) &amp; = &amp; c \\
 {{\href{../exec/numerics.html#aux-unpacknum}{\mathrm{unpack}}}}_{{\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}}}(c) &amp; = &amp; {{{{\href{../exec/numerics.html#op-extend}{\mathrm{extend}}}}_{{|{\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}}|}, {|{\href{../syntax/types.html#aux-unpack}{\mathrm{unpack}}}({\href{../syntax/types.html#syntax-packtype}{\mathit{packtype}}})|}}^{\href{../syntax/instructions.html#syntax-sx}{\mathsf{u}}}}}{(c)} \\
 \end{array}\end{split}\]</div>
 </section>
