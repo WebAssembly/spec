@@ -34,4 +34,4 @@ jobs:
       - name: Build and test
         run: cd spectec && opam exec make ci
       - name: Check specification invariants
-        run: opam exec make -C specification/test test
+        run: opam exec -- make -C specification/test test
