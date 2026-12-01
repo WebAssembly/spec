@@ -6,7 +6,7 @@
   <meta content="ED" name="w3c-status">
   <meta content="Bikeshed version a035d7dc6, updated Fri Nov 20 03:13:55 2026 +0000" name="generator">
   <link href="https://www.w3.org/TR/wasm-web-api-2/" rel="canonical">
-  <meta content="2d33e05d1d7956101f5cacf2aed1d35a70b56b9c" name="revision">
+  <meta content="e6c34c0abeba240c8cac293800964b06e1ef1bc6" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -711,7 +711,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">WebAssembly Web API</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-11-30">30 November 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-01">1 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -935,6 +935,10 @@ To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="compile-a-pote
     <li data-md>
      <p>Set <var>serialized</var>.[[Bytes]] to the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/structured-data.html#sub-serialization" id="ref-for-sub-serialization">sub-serialization</a> of <var>value</var>.[[Bytes]].</p>
     <li data-md>
+     <p>Set <var>serialized</var>.[[BuiltinSets]] to <var>value</var>.[[BuiltinSets]].</p>
+    <li data-md>
+     <p>Set <var>serialized</var>.[[ImportedStringModule]] to <var>value</var>.[[ImportedStringModule]].</p>
+    <li data-md>
      <p>Set <var>serialized</var>.[[AgentCluster]] to the <a data-link-type="dfn" href="https://tc39.es/ecma262/#current-realm" id="ref-for-current-realm">current Realm</a>’s corresponding <a data-link-type="dfn" href="https://tc39.es/ecma262/#sec-agent-clusters" id="ref-for-sec-agent-clusters">agent cluster</a>.</p>
    </ol>
    <p>The <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/structured-data.html#deserialization-steps" id="ref-for-deserialization-steps">deserialization steps</a>, given <var>serialized</var>, <var>value</var>, and <var>targetRealm</var> are:</p>
@@ -943,6 +947,10 @@ To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="compile-a-pote
      <p>Let <var>bytes</var> be the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/structured-data.html#sub-deserialization" id="ref-for-sub-deserialization">sub-deserialization</a> of <var>serialized</var>.[[Bytes]].</p>
     <li data-md>
      <p>Set <var>value</var>.[[Bytes]] to <var>bytes</var>.</p>
+    <li data-md>
+     <p>Set <var>value</var>.[[BuiltinSets]] to <var>serialized</var>.[[BuiltinSets]].</p>
+    <li data-md>
+     <p>Set <var>value</var>.[[ImportedStringModule]] to <var>serialized</var>.[[ImportedStringModule]].</p>
     <li data-md>
      <p>If <var>targetRealm</var>’s corresponding <a data-link-type="dfn" href="https://tc39.es/ecma262/#sec-agent-clusters" id="ref-for-sec-agent-clusters①">agent cluster</a> is not <var>serialized</var>.[[AgentCluster]], then throw a "<a class="idl-code" data-link-type="exception" href="https://webidl.spec.whatwg.org/#datacloneerror" id="ref-for-datacloneerror①">DataCloneError</a>" <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-DOMException" id="ref-for-idl-DOMException①">DOMException</a></code>.</p>
     <li data-md>
