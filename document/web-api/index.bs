@@ -155,6 +155,10 @@ The [=serialization steps=], given |value|, |serialized|, and |forStorage|, are:
 
     1. Set |serialized|.\[[Bytes]] to the [=sub-serialization=] of |value|.\[[Bytes]].
 
+    1. Set |serialized|.\[[BuiltinSets]] to |value|.\[[BuiltinSets]].
+
+    1. Set |serialized|.\[[ImportedStringModule]] to |value|.\[[ImportedStringModule]].
+
     1. Set |serialized|.\[[AgentCluster]] to the [=current Realm=]'s corresponding [=agent cluster=].
 
 The [=deserialization steps=], given |serialized|, |value|, and |targetRealm| are:
@@ -162,6 +166,10 @@ The [=deserialization steps=], given |serialized|, |value|, and |targetRealm| ar
     1. Let |bytes| be the [=sub-deserialization=] of |serialized|.\[[Bytes]].
 
     1. Set |value|.\[[Bytes]] to |bytes|.
+
+    1. Set |value|.\[[BuiltinSets]] to |serialized|.\[[BuiltinSets]].
+
+    1. Set |value|.\[[ImportedStringModule]] to |serialized|.\[[ImportedStringModule]].
 
     1. If |targetRealm|'s corresponding [=agent cluster=] is not |serialized|.\[[AgentCluster]], then throw a "<a exception>DataCloneError</a>" {{DOMException}}.
 
