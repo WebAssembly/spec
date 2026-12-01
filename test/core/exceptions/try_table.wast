@@ -277,6 +277,89 @@
     )
     (return (i32.const 3))
   )
+
+  (func (export "catch-all-param") (result i32)
+    (i32.const 1)
+    (block $h
+      (try_table (catch_all $h) (throw $e-i32 (i32.const 42)))
+      (unreachable)
+    )
+  )
+
+  (func (export "catch-all-ref-param") (result i32)
+    (i32.const 1)
+    (block $h (result exnref)
+      (try_table (catch_all_ref $h) (throw $e-i32 (i32.const 42)))
+      (unreachable)
+    )
+    (drop)
+  )
+
+  (func (export "break-try-catch") (result i32)
+    (local $n i32)
+    (block $h (result i32)
+      (try_table (catch $e-i32 $h)
+        (block $l
+          (i32.const 1) (i32.const 2) (i32.const 3)
+          (try_table (catch_all $l) (br $l))
+          (unreachable)
+        )
+        (local.set $n (i32.add (local.get $n) (i32.const 1)))
+        (throw $e-i32 (i32.const 6))
+      )
+      (unreachable)
+    )
+    (i32.add (local.get $n))
+  )
+
+  (func (export "break-try-catch-loop") (result i32)
+    (local $i i32)
+    (local $n i32)
+    (block $h (result i32)
+      (try_table (catch $e-i32 $h)
+        (loop $continue
+          (block $l
+            (i32.const 1) (i32.const 2) (i32.const 3)
+            (try_table (catch_all $l) (br $l))
+            (unreachable)
+          )
+          (local.set $i (i32.add (local.get $i) (i32.const 1)))
+          (br_if $continue (i32.lt_u (local.get $i) (i32.const 3)))
+        )
+        (local.set $n (i32.add (local.get $n) (i32.const 1)))
+        (throw $e-i32 (i32.const 6))
+      )
+      (unreachable)
+    )
+    (i32.add (local.get $n))
+  )
+
+  (func (export "break-try-catch-uncaught")
+    (block $l
+      (i32.const 1) (i32.const 2) (i32.const 3)
+      (try_table (catch $e0 $l) (br $l))
+      (unreachable)
+    )
+    (try_table (catch $e0 0) (throw $e-i32 (i32.const 6)))
+  )
+
+  (func $return-in-try-catch
+    (block $h
+      (try_table (catch_all $h) (return))
+    )
+  )
+  (func (export "return-try-catch") (result i32)
+    (local $n i32)
+    (block $h (result i32)
+      (try_table (catch $e-i32 $h)
+        (call $return-in-try-catch)
+        (local.set $n (i32.add (local.get $n) (i32.const 1)))
+        (throw $e-i32 (i32.const 6))
+      )
+      (unreachable)
+    )
+    (i32.add (local.get $n))
+  )
 )
 
 (assert_return (invoke "simple-throw-catch" (i32.const 0)) (i32.const 23))
@@ -338,6 +421,14 @@
 
 (assert_return (invoke "duplicated-catches") (i32.const 2))
 (assert_return (invoke "catch-all-before-catch") (i32.const 2))
+
+(assert_return (invoke "catch-all-param") (i32.const 1))
+(assert_return (invoke "catch-all-ref-param") (i32.const 1))
+
+(assert_return (invoke "break-try-catch") (i32.const 7))
+(assert_return (invoke "break-try-catch-loop") (i32.const 7))
+(assert_exception (invoke "break-try-catch-uncaught"))
+(assert_return (invoke "return-try-catch") (i32.const 7))
 
 (module
   (func $imported-throw (import "test" "throw"))

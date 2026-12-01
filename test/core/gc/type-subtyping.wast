@@ -811,6 +811,33 @@
 )
 
 
+;; Invalid supertype references
+
+(assert_invalid
+  (module
+    (type $t (sub 1 (func)))
+  )
+  "unknown type"
+)
+
+(assert_invalid
+  (module
+    (type $t (sub $t (func)))
+  )
+  "forward use of type"
+)
+
+(assert_invalid
+  (module
+    (rec
+      (type $s (sub $t (func)))
+      (type $t (sub (func)))
+    )
+  )
+  "forward use of type"
+)
+
+
 ;; Invalid subtyping definitions
 
 (assert_invalid

@@ -72,9 +72,23 @@
     )
     (drop)
   )
+
+  (func (export "meet-bottom-select")
+    (block (result f64)
+      (block (result f32)
+        (unreachable)
+        (select)
+        (br_table 0 1 1 (i32.const 1))
+      )
+      (drop)
+      (f64.const 0)
+    )
+    (drop)
+  )
 )
 
 (assert_trap (invoke "meet-bottom") "unreachable")
+(assert_trap (invoke "meet-bottom-select") "unreachable")
 
 
 ;; Bottom heap type

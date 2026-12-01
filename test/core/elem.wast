@@ -1008,6 +1008,25 @@
 
 (assert_invalid
   (module
+    (type $t (func))
+    (func $f (type $t))
+    (table 1 (ref null $t))
+    (elem (i32.const 0) func $f))
+  "type mismatch"
+)
+
+(assert_invalid
+  (module
+    (type $t1 (func))
+    (type $t2 (func (param i32)))
+    (func $f (type $t1))
+    (table 1 (ref null $t2))
+    (elem (i32.const 0) (ref $t1) (ref.func $f)))
+  "type mismatch"
+)
+
+(assert_invalid
+  (module
     (func $f)
     (table $t 1 externref)
     (elem $e funcref (ref.func $f))

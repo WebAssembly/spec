@@ -184,3 +184,82 @@
 
 (invoke "test-sub")
 (invoke "test-canon")
+
+
+;; Null references from default initialization
+
+(module
+  (type $st (struct))
+  (type $at (array i8))
+  (type $ft (func))
+
+  (table $ts 1 (ref null $st))
+  (table $tf 1 (ref null $ft))
+
+  (func (export "cast-default")
+    (local $s (ref null $st))
+    (local $a (ref null $at))
+    (local $f (ref null $ft))
+    (local $any anyref)
+    (local $func funcref)
+    (local $extern externref)
+    (drop (ref.cast (ref null $st) (local.get $s)))
+    (drop (ref.cast nullref (local.get $s)))
+    (drop (ref.cast (ref null $at) (local.get $a)))
+    (drop (ref.cast (ref null $ft) (local.get $f)))
+    (drop (ref.cast (ref null nofunc) (local.get $f)))
+    (drop (ref.cast (ref null $st) (local.get $any)))
+    (drop (ref.cast (ref null $ft) (local.get $func)))
+    (drop (ref.cast (ref null noextern) (local.get $extern)))
+    (drop (ref.cast (ref null $st) (table.get $ts (i32.const 0))))
+    (drop (ref.cast (ref null $ft) (table.get $tf (i32.const 0))))
+  )
+
+  (func (export "cast-default-struct") (local (ref null $st))
+    (drop (ref.cast (ref $st) (local.get 0)))
+  )
+  (func (export "cast-default-func") (local (ref null $ft))
+    (drop (ref.cast (ref $ft) (local.get 0)))
+  )
+  (func (export "cast-default-any") (local anyref)
+    (drop (ref.cast (ref $st) (local.get 0)))
+  )
+  (func (export "cast-default-table")
+    (drop (ref.cast (ref $st) (table.get $ts (i32.const 0))))
+  )
+)
+
+(assert_return (invoke "cast-default"))
+(assert_trap (invoke "cast-default-struct") "cast failure")
+(assert_trap (invoke "cast-default-func") "cast failure")
+(assert_trap (invoke "cast-default-any") "cast failure")
+(assert_trap (invoke "cast-default-table") "cast failure")
+
+
+;; Validation after unreachable
+
+(module
+  (type $t (struct))
+
+  (func (result anyref) (unreachable) (ref.cast anyref))
+  (func (result (ref $t)) (unreachable) (ref.cast (ref $t)))
+  (func (result (ref func)) (unreachable) (ref.cast (ref func)))
+  (func (result externref) (unreachable) (ref.cast externref))
+)
+
+(assert_invalid
+  (module (func (result anyref) (unreachable) (i32.const 0) (ref.cast anyref)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result anyref) (unreachable) (ref.null func) (ref.cast anyref)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result (ref any)) (unreachable) (ref.cast anyref)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result i32) (unreachable) (ref.cast (ref any)) (i32.eqz)))
+  "type mismatch"
+)
