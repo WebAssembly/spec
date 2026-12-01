@@ -837,6 +837,28 @@
   "forward use of type"
 )
 
+(assert_invalid
+  (module
+    (rec
+      (type $a (sub (func (result (ref null $a)))))
+      (type $c (sub $c (func)))
+      (type $b (sub $a (func (result (ref null $c)))))
+    )
+  )
+  "forward use of type"
+)
+
+(assert_invalid
+  (module
+    (rec
+      (type $a (sub (func (result (ref null $a)))))
+      (type $b (sub $a (func (result (ref null $c)))))
+      (type $c (sub $c (func)))
+    )
+  )
+  "forward use of type"
+)
+
 
 ;; Invalid subtyping definitions
 
