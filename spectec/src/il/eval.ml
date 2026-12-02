@@ -661,7 +661,7 @@ and reduce_exp_call static env id args clauses at : exp option result =
       )
     | Ok (Some s) ->
       match reduce_prems env s prems with
-      | Ok (Some _s') -> Ok (Some (Subst.subst_exp s e))
+      | Ok (Some s') -> Ok (Some (Subst.subst_exp s' e))
       | Error _ -> reduce_exp_call static env id args clauses' at
       | Ok None ->
         if not !assume_coherent_matches then Ok None else
