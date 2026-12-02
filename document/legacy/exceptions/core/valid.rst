@@ -150,3 +150,32 @@ Control Instructions
 
 .. note::
    The |RETHROW| instruction is stack-polymorphic.
+
+
+.. _valid-module:
+
+Modules
+-------
+
+In addition to the module validation rules of the core specification, a module is only valid if either:
+
+* It contains no legacy exception handling instructions (|TRY|, in either its |CATCH|/|CATCHALL| or |DELEGATE| form, or |RETHROW|), or
+
+* It contains none of the following disallowed constructs anywhere in the module (including in type definitions, imports, definitions, or expressions):
+
+  * *Standard Exception Handling*:
+
+    * The abstract heap types |EXN| and |NOEXN| (including the shorthand reference types |EXNREF| and |NULLEXNREF|).
+
+    * The instructions |TRYTABLE| and |THROWREF|.
+
+  * *Wide Arithmetic*:
+
+    * The instructions :math:`\I64\K{.}\ADD128`, :math:`\I64\K{.}\SUB128`, :math:`\I64\K{.}\MULWIDES`, and :math:`\I64\K{.}\MULWIDEU`.
+
+.. note::
+   Exception tags (tag definitions, imports, and exports) and the |THROW| instruction are shared between legacy and standard exception handling and are not themselves legacy exception handling instructions. They may be used with either legacy exception handling or the disallowed features listed above, just not when both legacy exception handling and a disallowed feature appear in the same module.
+
+   Features that only affect the binary format, such as the compact import section, are disallowed in modules using legacy exception handling as part of :ref:`binary module decoding <binary-module>`.
+
+   It is intended that all future WebAssembly features added to the core specification will likewise be disallowed in modules that use legacy exception handling, and their constructs will be added to these lists as they are standardized.
