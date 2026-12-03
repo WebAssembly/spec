@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Validation Algorithm &#8212; WebAssembly 3.0 (2026-12-02)</title>
+    <title>Validation Algorithm &#8212; WebAssembly 3.0 (2026-12-03)</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=686e5160" />
     <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=057308f9" />
-    <script src="../_static/documentation_options.js?v=60995538"></script>
+    <script src="../_static/documentation_options.js?v=114c1f61"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script>window.MathJax = {"tex": {"maxBuffer": 30720, "macros": {"multicolumn": ["", 2]}}, "options": {"menuOptions": {"settings": {"enrich": false}}}}</script>
@@ -244,11 +244,6 @@ The initialization stack records all <a class="reference internal" href="../synt
 <span class="k">func</span> <span class="nf">pop_val</span>(<span class="nf">expect</span> : val_type) : val_type =
   <span class="k">let</span> <span class="nf">actual</span> = pop_val()
   error_if(not matches_val(actual, expect))
-  <span class="k">return</span> actual
-
-<span class="k">func</span> <span class="nf">pop_num</span>() : num_type | Bot =
-  <span class="k">let</span> <span class="nf">actual</span> = pop_val()
-  error_if(not is_num(actual))
   <span class="k">return</span> actual
 
 <span class="k">func</span> <span class="nf">pop_ref</span>() : ref_type =
