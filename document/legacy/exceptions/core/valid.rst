@@ -150,3 +150,26 @@ Control Instructions
 
 .. note::
    The |RETHROW| instruction is stack-polymorphic.
+
+
+.. _valid-module:
+
+Modules
+-------
+
+In addition to the module validation rules of the core specification, a module that contains any legacy exception handling instruction (|TRY|, in either its |CATCH|/|CATCHALL| or |DELEGATE| form, or |RETHROW|) anywhere in the module (including in unreachable code) is only valid if:
+
+* It is valid according to |Wasm30|_ extended with the legacy exception handling instructions defined in this document, and
+
+* It contains none of the following standard exception handling constructs from |Wasm30|_ anywhere in the module (including in type definitions, imports, definitions, expressions, or unreachable code):
+
+  * The abstract heap types |EXN| and |NOEXN| (including the shorthand reference types |EXNREF| and |NULLEXNREF|).
+
+  * The instructions |TRYTABLE| and |THROWREF|.
+
+.. note::
+   Exception tags (tag definitions, imports, and exports) and the |THROW| instruction are part of |Wasm30|_ and shared between legacy and standard exception handling; they are not themselves legacy exception handling instructions. They may be used in modules with legacy exception handling as well as in modules using standard exception handling or features introduced after |Wasm30|_.
+
+   Modules that do not contain any legacy exception handling instructions are unaffected by this restriction, and legacy and newer modules may continue to interoperate across module boundaries.
+
+   Binary-format and text-format extensions introduced after |Wasm30|_ are likewise disallowed in modules using legacy exception handling as part of :ref:`binary module decoding <binary-module>` and :ref:`text module parsing <text-module>`.
