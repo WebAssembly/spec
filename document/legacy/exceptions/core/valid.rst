@@ -157,25 +157,19 @@ Control Instructions
 Modules
 -------
 
-In addition to the module validation rules of the core specification, a module is only valid if either:
+In addition to the module validation rules of the core specification, a module that contains any legacy exception handling instruction (|TRY|, in either its |CATCH|/|CATCHALL| or |DELEGATE| form, or |RETHROW|) anywhere in the module (including in unreachable code) is only valid if:
 
-* It contains no legacy exception handling instructions (|TRY|, in either its |CATCH|/|CATCHALL| or |DELEGATE| form, or |RETHROW|), or
+* It is valid according to |Wasm30|_ extended with the legacy exception handling instructions defined in this document, and
 
-* It contains none of the following disallowed constructs anywhere in the module (including in type definitions, imports, definitions, or expressions):
+* It contains none of the following standard exception handling constructs from |Wasm30|_ anywhere in the module (including in type definitions, imports, definitions, expressions, or unreachable code):
 
-  * *Standard Exception Handling*:
+  * The abstract heap types |EXN| and |NOEXN| (including the shorthand reference types |EXNREF| and |NULLEXNREF|).
 
-    * The abstract heap types |EXN| and |NOEXN| (including the shorthand reference types |EXNREF| and |NULLEXNREF|).
-
-    * The instructions |TRYTABLE| and |THROWREF|.
-
-  * *Wide Arithmetic*:
-
-    * The instructions :math:`\I64\K{.}\ADD128`, :math:`\I64\K{.}\SUB128`, :math:`\I64\K{.}\MULWIDES`, and :math:`\I64\K{.}\MULWIDEU`.
+  * The instructions |TRYTABLE| and |THROWREF|.
 
 .. note::
-   Exception tags (tag definitions, imports, and exports) and the |THROW| instruction are shared between legacy and standard exception handling and are not themselves legacy exception handling instructions. They may be used with either legacy exception handling or the disallowed features listed above, just not when both legacy exception handling and a disallowed feature appear in the same module.
+   Exception tags (tag definitions, imports, and exports) and the |THROW| instruction are part of |Wasm30|_ and shared between legacy and standard exception handling; they are not themselves legacy exception handling instructions. They may be used in modules with legacy exception handling as well as in modules using standard exception handling or features introduced after |Wasm30|_.
 
-   Features that only affect the binary format, such as the compact import section, are disallowed in modules using legacy exception handling as part of :ref:`binary module decoding <binary-module>`.
+   Modules that do not contain any legacy exception handling instructions are unaffected by this restriction, and legacy and newer modules may continue to interoperate across module boundaries.
 
-   It is intended that all future WebAssembly features added to the core specification will likewise be disallowed in modules that use legacy exception handling, and their constructs will be added to these lists as they are standardized.
+   Binary-format and text-format extensions introduced after |Wasm30|_ are likewise disallowed in modules using legacy exception handling as part of :ref:`binary module decoding <binary-module>` and :ref:`text module parsing <text-module>`.

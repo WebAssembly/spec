@@ -9,6 +9,9 @@
 .. |WasmIssues| replace:: |issuelink|
 .. _WasmIssues: |issuelink|
 
+.. |Wasm30| replace:: WebAssembly 3.0
+.. _Wasm30: https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf
+
 .. |IEEE754| replace:: IEEE 754
 .. _IEEE754: https://ieeexplore.ieee.org/document/8766229
 
@@ -464,10 +467,6 @@
 .. |PROMOTE| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{promote}}
 .. |DEMOTE| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{demote}}
 .. |REINTERPRET| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{reinterpret}}
-.. |ADD128| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{add128}}
-.. |SUB128| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{sub128}}
-.. |MULWIDES| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{mul\_wide\_s}}
-.. |MULWIDEU| mathdef:: \xref{syntax/instructions}{syntax-instr-numeric}{\K{mul\_wide\_u}}
 
 .. |VCONST| mathdef:: \xref{syntax/instructions}{syntax-instr-vec}{\K{const}}
 .. |SHUFFLE| mathdef:: \xref{syntax/instructions}{syntax-instr-vec}{\K{shuffle}}
