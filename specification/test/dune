@@ -1,0 +1,8 @@
+(test
+  (name cvtop)
+  (libraries util frontend il)
+  (deps (source_tree ..))
+  (action
+    (chdir %{workspace_root}/_specification
+      (run %{test} .)))
+)

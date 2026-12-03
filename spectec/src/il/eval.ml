@@ -281,7 +281,7 @@ and reduce_exp static env e : exp result =
     let** e2' = reduce_exp static env e2 in
     let** e3' = reduce_exp static env e3 in
     (match e1'.it, e2'.it, e3'.it with
-    | ListE es, NumE (`Nat i), NumE (`Nat n) when Z.(i + n) < Z.of_int (List.length es) ->
+    | ListE es, NumE (`Nat i), NumE (`Nat n) when Z.(i + n) <= Z.of_int (List.length es) ->
       Ok (ListE (Lib.List.take (Z.to_int n) (Lib.List.drop (Z.to_int i) es)) $> e)
     | _ -> Error (SliceE (e1', e2', e3') $> e)
     )
@@ -592,7 +592,7 @@ and reduce_path static env e p k : exp result =
     let** e2' = reduce_exp static env e2 in
     let k' e' p1' =
       match e'.it, e1'.it, e2'.it with
-      | ListE es, NumE (`Nat i), NumE (`Nat n) when Z.(i + n) < Z.of_int (List.length es) ->
+      | ListE es, NumE (`Nat i), NumE (`Nat n) when Z.(i + n) <= Z.of_int (List.length es) ->
         let e1' = ListE Lib.List.(take (Z.to_int i) es) $> e' in
         let e2' = ListE Lib.List.(take (Z.to_int n) (drop (Z.to_int i) es)) $> e' in
         let e3' = ListE Lib.List.(drop Z.(to_int (i + n)) es) $> e' in
@@ -661,7 +661,7 @@ and reduce_exp_call static env id args clauses at : exp option result =
       )
     | Ok (Some s) ->
       match reduce_prems env s prems with
-      | Ok (Some _s') -> Ok (Some (Subst.subst_exp s e))
+      | Ok (Some s') -> Ok (Some (Subst.subst_exp s' e))
       | Error _ -> reduce_exp_call static env id args clauses' at
       | Ok None ->
         if not !assume_coherent_matches then Ok None else
@@ -892,7 +892,7 @@ and match_exp' static env s e1 e2 : subst option result =
       Error None
   | _, VarE id ->
     (* Treat as a fresh pattern variable. *)
-    let** e1' = reduce_exp static env (SubE (e1, e1.note, e2.note) $$ e1.at % e2.note) in
+    let** e1' = reduce_exp static env (SubE (e1, e1.note, e2'.note) $$ e1.at % e2'.note) in
     Ok (Some (Subst.add_varid s id e1'))
   | BoolE b1, BoolE b2 when b1 = b2 -> Ok (Some s)
   | NumE n1, NumE n2 when n1 = n2 -> Ok (Some s)

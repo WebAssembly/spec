@@ -32,7 +32,7 @@ rule Steps/trans:
 rule Step/ctxt-instrs:
   z; val* instr* instr_1*  ~>  z'; val* instr'* instr_1*
   -- Step: z; instr* ~> z'; instr'*
-  -- if val* =/= eps \/ instr_1* =/= eps
+  -- if (val* =/= eps \/ instr_1* =/= eps)
 
 rule Step/ctxt-label:
   z; (LABEL_ n `{instr_0*} instr*)  ~>  z'; (LABEL_ n `{instr_0*} instr'*)
@@ -168,7 +168,7 @@ rule Step_read/br_on_cast_fail-fail:
 
 rule Step_read/call:
   z; (CALL x)  ~>  (CALL_ADDR a)
-  -- if $moduleinst(z).FUNCS[x] = a
+  -- if $f(z).MODULE.FUNCS[x] = a
 
 rule Step_read/call_ref-null:
   z; (REF.NULL_ADDR) (CALL_REF x)  ~>  TRAP
@@ -179,7 +179,7 @@ rule Step_read/call_ref-func:
 rule Step/call_addr-func:
   z; val^n (CALL_ADDR a)  ~>  z; (FRAME_ m `{f} (LABEL_ m `{eps} instr*))
   ----
-  -- if $funcinst(z)[a] = fi
+  -- if $s(z).FUNCS[a] = fi
   -- Expand: fi.TYPE ~~ FUNC t_1^n -> t_2^m
   -- if fi.CODE = FUNC x (LOCAL t)* (instr*)
   -- if f = {LOCALS val^n ($default_(t))*, MODULE fi.MODULE}
@@ -202,7 +202,7 @@ rule Step/call_addr-hostfunc-div:
 
 rule Step_read/return_call:
   z; (RETURN_CALL x)  ~>  (RETURN_CALL_ADDR a)
-  -- if $moduleinst(z).FUNCS[x] = a
+  -- if $f(z).MODULE.FUNCS[x] = a
 
 rule Step_read/return_call_ref-null:
   z; (REF.NULL_ADDR) (RETURN_CALL_REF x)  ~>  TRAP
@@ -219,7 +219,7 @@ rule Step_read/return_call_addr-handler:
 rule Step_read/return_call_addr-frame:
   z; (FRAME_ k `{f} val'* val^n (RETURN_CALL_ADDR a) instr*)  ~>  val^n (CALL_ADDR a)
   ----
-  -- Expand: $funcinst(z)[a].TYPE ~~ FUNC t_1^n -> t_2^m
+  -- Expand: $s(z).FUNCS[a].TYPE ~~ FUNC t_1^n -> t_2^m
 
 
 rule Step_pure/call_indirect:
@@ -247,8 +247,8 @@ rule Step_pure/return-handler:
 rule Step/throw:
   z; val^n (THROW x)  ~>  $add_exninst(z, exn); (THROW_ADDR a)
   -- Expand: $as_deftype($tag(z, x).TYPE) ~~ FUNC t^n -> eps
-  -- if a = |$exninst(z)|
-  -- if exn = {TAG $tagaddr(z)[x], FIELDS val^n}
+  -- if a = |$s(z).EXNS|
+  -- if exn = {TAG $f(z).MODULE.TAGS[x], FIELDS val^n}
 
 rule Step_read/throw_ref-null:
   z; (REF.NULL_ADDR) THROW_REF  ~>  TRAP
@@ -273,14 +273,14 @@ rule Step_read/throw_addr-handler-empty:
 rule Step_read/throw_addr-handler-catch:
   z; (HANDLER_ n `{(CATCH x l) catch'*} (THROW_ADDR a))  ~>  val* (BR l)
   ----
-  -- if $exninst(z)[a].TAG = $tagaddr(z)[x]
-  -- if val* = $exninst(z)[a].FIELDS
+  -- if $s(z).EXNS[a].TAG = $f(z).MODULE.TAGS[x]
+  -- if val* = $s(z).EXNS[a].FIELDS
 
 rule Step_read/throw_addr-handler-catch_ref:
   z; (HANDLER_ n `{(CATCH_REF x l) catch'*} (THROW_ADDR a))  ~>  val* (REF.EXN_ADDR a) (BR l)
   ----
-  -- if $exninst(z)[a].TAG = $tagaddr(z)[x]
-  -- if val* = $exninst(z)[a].FIELDS
+  -- if $s(z).EXNS[a].TAG = $f(z).MODULE.TAGS[x]
+  -- if val* = $s(z).EXNS[a].FIELDS
 
 rule Step_read/throw_addr-handler-catch_all:
   z; (HANDLER_ n `{(CATCH_ALL l) catch'*} (THROW_ADDR a))  ~>  (BR l)
@@ -459,11 +459,11 @@ rule Step_read/load-pack-val:
   ----
   -- if $ibytes_(n, c) = $mem(z, x).BYTES[i + ao.OFFSET : n/8]
 
-rule Step_read/vload-oob:
+rule Step_read/vload-num-oob:
   z; (CONST at i) (VLOAD V128 x ao)  ~>  TRAP
   -- if $(i + ao.OFFSET + $vsize(V128)/8 > |$mem(z, x).BYTES|)
 
-rule Step_read/vload-val:
+rule Step_read/vload-num-val:
   z; (CONST at i) (VLOAD V128 x ao)  ~>  (VCONST V128 c)
   -- if $vbytes_(V128, c) = $mem(z, x).BYTES[i + ao.OFFSET : $vsize(V128)/8]
 
@@ -590,7 +590,7 @@ rule Step_read/memory.fill-zero:
 rule Step_read/memory.fill-succ:
   z; (CONST at i) val (CONST at n) (MEMORY.FILL x)  ~>
     (CONST at i) val (STORE I32 `8 x $memarg0)
-    (CONST at $(i+1)) val (CONST at $(n-1)) (MEMORY.FILL x)
+    (CONST at $iadd_($size(at), i, 1)) val (CONST at $(n-1)) (MEMORY.FILL x)
   -- otherwise
 
 
@@ -607,7 +607,7 @@ rule Step_read/memory.copy-zero:
 rule Step_read/memory.copy-le:
   z; (CONST at_1 i_1) (CONST at_2 i_2) (CONST at' n) (MEMORY.COPY x_1 x_2)  ~>
     (CONST at_1 i_1) (CONST at_2 i_2) (LOAD I32 (`8 _ U) x_2 $memarg0) (STORE I32 `8 x_1 $memarg0)
-    (CONST at_1 $(i_1 + 1)) (CONST at_2 $(i_2 + 1)) (CONST at' $(n - 1)) (MEMORY.COPY x_1 x_2)
+    (CONST at_1 $iadd_($size(at_1), i_1, 1)) (CONST at_2 $iadd_($size(at_2), i_2, 1)) (CONST at' $(n - 1)) (MEMORY.COPY x_1 x_2)
   -- otherwise
   -- if i_1 <= i_2
 
@@ -631,7 +631,7 @@ rule Step_read/memory.init-zero:
 rule Step_read/memory.init-succ:
   z; (CONST at i) (CONST I32 j) (CONST I32 n) (MEMORY.INIT x y)  ~>
     (CONST at i) (CONST I32 $data(z,y).BYTES[j]) (STORE I32 `8 x $memarg0)
-    (CONST at $(i+1)) (CONST I32 $(j+1)) (CONST I32 $(n-1)) (MEMORY.INIT x y)
+    (CONST at $iadd_($size(at), i, 1)) (CONST I32 $iadd_(32, j, 1)) (CONST I32 $(n-1)) (MEMORY.INIT x y)
   -- otherwise
 
 
@@ -645,7 +645,7 @@ rule Step_read/ref.null:
   z; (REF.NULL ht)  ~>  REF.NULL_ADDR
 
 rule Step_read/ref.func:
-  z; (REF.FUNC x)  ~>  (REF.FUNC_ADDR $moduleinst(z).FUNCS[x])
+  z; (REF.FUNC x)  ~>  (REF.FUNC_ADDR $f(z).MODULE.FUNCS[x])
 
 rule Step_pure/ref.i31:
   (CONST I32 i) REF.I31  ~>  (REF.I31_NUM $wrap__(32, 31, i))
@@ -669,13 +669,8 @@ rule Step_pure/ref.as_non_null-addr:
   -- otherwise
 
 
-rule Step_pure/ref.eq-null:
-  ref_1 ref_2 REF.EQ  ~>  (CONST I32 1)
-  -- if ref_1 = REF.NULL_ADDR /\ ref_2 = REF.NULL_ADDR
-
 rule Step_pure/ref.eq-true:
   ref_1 ref_2 REF.EQ  ~>  (CONST I32 1)
-  -- otherwise
   -- if ref_1 = ref_2
 
 rule Step_pure/ref.eq-false:
@@ -715,7 +710,7 @@ rule Step_pure/i31.get-num:
 rule Step/struct.new:
   z; val^n (STRUCT.NEW x)  ~>  $add_structinst(z, si); (REF.STRUCT_ADDR a)
   -- Expand: $type(z, x) ~~ STRUCT (mut? zt)^n
-  -- if a = |$structinst(z)|
+  -- if a = |$s(z).STRUCTS|
   -- if si = {TYPE $type(z, x), FIELDS ($packfield_(zt, val))^n}
 
 rule Step_read/struct.new_default:
@@ -728,7 +723,7 @@ rule Step_read/struct.get-null:
   z; (REF.NULL_ADDR) (STRUCT.GET sx? x i)  ~>  TRAP
 
 rule Step_read/struct.get-struct:
-  z; (REF.STRUCT_ADDR a) (STRUCT.GET sx? x i)  ~>  $unpackfield_(zt*[i], sx?, $structinst(z)[a].FIELDS[i])
+  z; (REF.STRUCT_ADDR a) (STRUCT.GET sx? x i)  ~>  $unpackfield_(zt*[i], sx?, $s(z).STRUCTS[a].FIELDS[i])
   ----
   -- Expand: $type(z, x) ~~ STRUCT (mut? zt)*
 
@@ -756,7 +751,7 @@ rule Step/array.new_fixed:
   z; val^n (ARRAY.NEW_FIXED x n)  ~>  $add_arrayinst(z, ai); (REF.ARRAY_ADDR a)
   ----
   -- Expand: $type(z, x) ~~ ARRAY (mut? zt)
-  -- if a = |$arrayinst(z)|
+  -- if a = |$s(z).ARRAYS|
      /\ ai = {TYPE $type(z, x), FIELDS ($packfield_(zt, val))^n}
 
 
@@ -789,10 +784,10 @@ rule Step_read/array.get-null:
 
 rule Step_read/array.get-oob:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) (ARRAY.GET sx? x)  ~>  TRAP
-  -- if i >= |$arrayinst(z)[a].FIELDS|
+  -- if i >= |$s(z).ARRAYS[a].FIELDS|
 
 rule Step_read/array.get-array:
-  z; (REF.ARRAY_ADDR a) (CONST I32 i) (ARRAY.GET sx? x)  ~>  $unpackfield_(zt, sx?, $arrayinst(z)[a].FIELDS[i])
+  z; (REF.ARRAY_ADDR a) (CONST I32 i) (ARRAY.GET sx? x)  ~>  $unpackfield_(zt, sx?, $s(z).ARRAYS[a].FIELDS[i])
   ----
   -- Expand: $type(z, x) ~~ ARRAY (mut? zt)
 
@@ -802,7 +797,7 @@ rule Step/array.set-null:
 
 rule Step/array.set-oob:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) val (ARRAY.SET x)  ~>  z; TRAP
-  -- if i >= |$arrayinst(z)[a].FIELDS|
+  -- if i >= |$s(z).ARRAYS[a].FIELDS|
 
 rule Step/array.set-array:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) val (ARRAY.SET x)  ~>  $with_array(z, a, i, $packfield_(zt, val)); eps
@@ -814,7 +809,7 @@ rule Step_read/array.len-null:
   z; (REF.NULL_ADDR) ARRAY.LEN  ~>  TRAP
 
 rule Step_read/array.len-array:
-  z; (REF.ARRAY_ADDR a) ARRAY.LEN  ~>  (CONST I32 $(|$arrayinst(z)[a].FIELDS|))
+  z; (REF.ARRAY_ADDR a) ARRAY.LEN  ~>  (CONST I32 $(|$s(z).ARRAYS[a].FIELDS|))
 
 
 rule Step_read/array.fill-null:
@@ -822,7 +817,7 @@ rule Step_read/array.fill-null:
 
 rule Step_read/array.fill-oob:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) val (CONST I32 n) (ARRAY.FILL x)  ~>  TRAP
-  -- if $(i + n > |$arrayinst(z)[a].FIELDS|)
+  -- if $(i + n > |$s(z).ARRAYS[a].FIELDS|)
 
 rule Step_read/array.fill-zero:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) val (CONST I32 n) (ARRAY.FILL x)  ~>  eps
@@ -844,12 +839,12 @@ rule Step_read/array.copy-null2:
 rule Step_read/array.copy-oob1:
   z; (REF.ARRAY_ADDR a_1) (CONST I32 i_1) (REF.ARRAY_ADDR a_2) (CONST I32 i_2) (CONST I32 n) (ARRAY.COPY x_1 x_2)  ~>  TRAP
   ---- ----
-  -- if $(i_1 + n > |$arrayinst(z)[a_1].FIELDS|)
+  -- if $(i_1 + n > |$s(z).ARRAYS[a_1].FIELDS|)
 
 rule Step_read/array.copy-oob2:
   z; (REF.ARRAY_ADDR a_1) (CONST I32 i_1) (REF.ARRAY_ADDR a_2) (CONST I32 i_2) (CONST I32 n) (ARRAY.COPY x_1 x_2)  ~>  TRAP
   ---- ----
-  -- if $(i_2 + n > |$arrayinst(z)[a_2].FIELDS|)
+  -- if $(i_2 + n > |$s(z).ARRAYS[a_2].FIELDS|)
 
 rule Step_read/array.copy-zero:
   z; (REF.ARRAY_ADDR a_1) (CONST I32 i_1) (REF.ARRAY_ADDR a_2) (CONST I32 i_2) (CONST I32 n) (ARRAY.COPY x_1 x_2)  ~>  eps
@@ -887,7 +882,7 @@ rule Step_read/array.init_elem-null:
 rule Step_read/array.init_elem-oob1:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) (CONST I32 j) (CONST I32 n) (ARRAY.INIT_ELEM x y)  ~>  TRAP
   ---- ----
-  -- if $(i + n > |$arrayinst(z)[a].FIELDS|)
+  -- if $(i + n > |$s(z).ARRAYS[a].FIELDS|)
 
 rule Step_read/array.init_elem-oob2:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) (CONST I32 j) (CONST I32 n) (ARRAY.INIT_ELEM x y)  ~>  TRAP
@@ -915,7 +910,7 @@ rule Step_read/array.init_data-null:
 rule Step_read/array.init_data-oob1:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) (CONST I32 j) (CONST I32 n) (ARRAY.INIT_DATA x y)  ~>  TRAP
   ---- ----
-  -- if $(i + n > |$arrayinst(z)[a].FIELDS|)
+  -- if $(i + n > |$s(z).ARRAYS[a].FIELDS|)
 
 rule Step_read/array.init_data-oob2:
   z; (REF.ARRAY_ADDR a) (CONST I32 i) (CONST I32 j) (CONST I32 n) (ARRAY.INIT_DATA x y)  ~>  TRAP
@@ -1084,7 +1079,7 @@ rule Step_pure/vsplat:
 
 rule Step_pure/vextract_lane-num:
   (VCONST V128 c_1) (VEXTRACT_LANE (nt X M) i)  ~>  (CONST nt c_2)
-  -- if c_2 = $lanes_(nt X M, c_1)[i]
+  -- if c_2 = $lunpacknum_(nt, $lanes_(nt X M, c_1)[i])
 
 rule Step_pure/vextract_lane-pack:
   (VCONST V128 c_1) (VEXTRACT_LANE (pt X M) sx i)  ~>  (CONST I32 c_2)

@@ -55,3 +55,31 @@
 (assert_return (invoke "externalize-ii" (i32.const 3)) (ref.array))
 (assert_return (invoke "externalize-ii" (i32.const 4)) (ref.host 0))
 (assert_return (invoke "externalize-ii" (i32.const 5)) (ref.null any))
+
+
+;; Validation after unreachable
+
+(module
+  (func (result (ref extern)) (unreachable) (extern.convert_any))
+  (func (result (ref any)) (unreachable) (any.convert_extern))
+  (func (result (ref any))
+    (unreachable) (extern.convert_any) (any.convert_extern)
+  )
+)
+
+(assert_invalid
+  (module (func (result i32) (unreachable) (extern.convert_any) (i32.eqz)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result i32) (unreachable) (any.convert_extern) (i32.eqz)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result (ref any)) (unreachable) (extern.convert_any)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result (ref eq)) (unreachable) (any.convert_extern)))
+  "type mismatch"
+)

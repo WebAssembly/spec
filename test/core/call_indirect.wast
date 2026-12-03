@@ -1000,6 +1000,17 @@
   "type mismatch"
 )
 
+;; call_indirect expects funcref type but receives a struct reference type
+(assert_invalid
+  (module
+    (type (func))
+    (type $s (struct))
+    (table 10 (ref null $s))
+    (func $call-indirect (call_indirect (type 0) (i32.const 0)))
+  )
+  "type mismatch"
+)
+
 ;; Unbound type
 
 (assert_invalid

@@ -10,7 +10,7 @@ def $s33_to_u32(s33) : u32  hint(show %)
 ;; Representation
 
 def $ibits_(N, iN(N)) : bit*                         hint(show $bits_($IN(%),%)) hint(inverse $inv_ibits_)
-def $fbits_(N, fN(N)) : bit*                         hint(show $bits_($FN(%),%)) hint(inverse $inv_ibits_)
+def $fbits_(N, fN(N)) : bit*                         hint(show $bits_($FN(%),%)) hint(inverse $inv_fbits_)
 def $ibytes_(N, iN(N)) : byte*                       hint(show $bytes_($IN(%),%)) hint(inverse $inv_ibytes_)
 def $fbytes_(N, fN(N)) : byte*                       hint(show $bytes_($FN(%),%)) hint(inverse $inv_fbytes_)
 def $nbytes_(numtype, num_(numtype)) : byte*         hint(show $bytes_(%,%)) hint(inverse $inv_nbytes_)
@@ -59,7 +59,7 @@ def $inv_signed_(N, i) = $(i + 2^N) -- if $(-2^(N-1) <= i < 0)
 
 
 def $sx(storagetype) : sx?  hint(show $sx(%))
-def $sx(consttype) = eps
+def $sx(valtype) = eps
 def $sx(packtype) = S
 
 
@@ -123,8 +123,8 @@ def $iand_(N, iN(N), iN(N)) : iN(N)
 def $iandnot_(N, iN(N), iN(N)) : iN(N)
 def $ior_(N, iN(N), iN(N)) : iN(N)
 def $ixor_(N, iN(N), iN(N)) : iN(N)
-def $ishl_(N, iN(N), u32) : iN(N)
-def $ishr_(N, sx, iN(N), u32) : iN(N)    hint(show $ishr__#%2#$_(%1,%3,%4))
+def $ishl_(N, iN(N), iN(N)) : iN(N)
+def $ishr_(N, sx, iN(N), iN(N)) : iN(N)    hint(show $ishr__#%2#$_(%1,%3,%4))
 def $irotl_(N, iN(N), iN(N)) : iN(N)
 def $irotr_(N, iN(N), iN(N)) : iN(N)
 
@@ -340,7 +340,8 @@ def $lpacknum_(lanetype, num_($lunpack(lanetype))) : lane_(lanetype)
 def $cpacknum_(storagetype, lit_($cunpack(storagetype))) : lit_(storagetype)
     hint(show $pack_(%,%)) hint(macro "packnum")
 
-def $lpacknum_(numtype, c) = c
+def $lpacknum_(Inn, c) = c
+def $lpacknum_(Fnn, c) = c
 def $lpacknum_(packtype, c) = $wrap__($size($lunpack(packtype)), $psize(packtype), c)
 
 def $cpacknum_(consttype, c) = c
@@ -352,7 +353,8 @@ def $lunpacknum_(lanetype, lane_(lanetype)) : num_($lunpack(lanetype))
 def $cunpacknum_(storagetype, lit_(storagetype)) : lit_($cunpack(storagetype))
     hint(show $unpack_(%,%)) hint(macro "unpacknum")
 
-def $lunpacknum_(numtype, c) = c
+def $lunpacknum_(Inn, c) = c
+def $lunpacknum_(Fnn, c) = c
 def $lunpacknum_(packtype, c) = $extend__($psize(packtype), $size($lunpack(packtype)), U, c)
 
 def $cunpacknum_(consttype, c) = c

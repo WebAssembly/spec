@@ -221,6 +221,49 @@
 (invoke "test-canon")
 
 
+;; Null references from default initialization
+
+(module
+  (type $st (struct))
+
+  (table 1 (ref null $st))
+
+  (func (export "br_on_cast_fail-local") (result i32) (local (ref null $st))
+    (block $l (result (ref any))
+      (br_on_cast_fail $l anyref (ref null $st) (local.get 0))
+      (return (ref.is_null))
+    )
+    (return (i32.const -1))
+  )
+  (func (export "br_on_cast_fail-local-non-null") (result i32) (local (ref null $st))
+    (block $l (result anyref)
+      (br_on_cast_fail $l anyref (ref $st) (local.get 0))
+      (return (i32.const -1))
+    )
+    (ref.is_null)
+  )
+  (func (export "br_on_cast_fail-table") (result i32)
+    (block $l (result (ref any))
+      (br_on_cast_fail $l anyref (ref null $st) (table.get (i32.const 0)))
+      (return (ref.is_null))
+    )
+    (return (i32.const -1))
+  )
+  (func (export "br_on_cast_fail-table-non-null") (result i32)
+    (block $l (result anyref)
+      (br_on_cast_fail $l anyref (ref $st) (table.get (i32.const 0)))
+      (return (i32.const -1))
+    )
+    (ref.is_null)
+  )
+)
+
+(assert_return (invoke "br_on_cast_fail-local") (i32.const 1))
+(assert_return (invoke "br_on_cast_fail-local-non-null") (i32.const 1))
+(assert_return (invoke "br_on_cast_fail-table") (i32.const 1))
+(assert_return (invoke "br_on_cast_fail-table-non-null") (i32.const 1))
+
+
 ;; Cases of nullability
 
 (module

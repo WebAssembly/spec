@@ -69,8 +69,10 @@ spec-clean:
 
 # Full test
 
+.PHONY: test
+
 test:
-	@((cd ../spectec/src && make test) || @echo Backend tests failed. Perhaps run `make testpromote` to update test output.)
+	@((cd ../spectec/src && make test) || (echo 'Backend tests failed. Perhaps run `make testpromote` to update test output.' && false))
 	@echo Wasm latest backend tests ran OK.
 	@echo =================================
 

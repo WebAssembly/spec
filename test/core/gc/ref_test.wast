@@ -328,3 +328,97 @@
 
 (assert_return (invoke "test-sub"))
 (assert_return (invoke "test-canon"))
+
+
+;; Null references from default initialization
+
+(module
+  (type $st (struct))
+  (type $at (array i8))
+  (type $ft (func))
+  (type $bt (struct (field (ref null $st))))
+  (type $vt (array (ref null $at)))
+
+  (table $ts 1 (ref null $st))
+  (table $tf 1 (ref null $ft))
+
+  (func $field (result (ref null $st))
+    (struct.get $bt 0 (struct.new_default $bt))
+  )
+  (func $elem (result (ref null $at))
+    (array.get $vt (array.new_default $vt (i32.const 1)) (i32.const 0))
+  )
+
+  (func (export "test-default")
+    (local $s (ref null $st))
+    (local $a (ref null $at))
+    (local $f (ref null $ft))
+    (local $any anyref)
+    (local $struct structref)
+    (local $func funcref)
+    (local $extern externref)
+    (block $l
+      ;; must hold
+      (br_if $l (i32.eqz (ref.test (ref null $st) (local.get $s))))
+      (br_if $l (i32.eqz (ref.test nullref (local.get $s))))
+      (br_if $l (i32.eqz (ref.test (ref null $at) (local.get $a))))
+      (br_if $l (i32.eqz (ref.test nullref (local.get $a))))
+      (br_if $l (i32.eqz (ref.test (ref null $ft) (local.get $f))))
+      (br_if $l (i32.eqz (ref.test (ref null nofunc) (local.get $f))))
+      (br_if $l (i32.eqz (ref.test (ref null $st) (local.get $any))))
+      (br_if $l (i32.eqz (ref.test (ref null $at) (local.get $any))))
+      (br_if $l (i32.eqz (ref.test (ref null $st) (local.get $struct))))
+      (br_if $l (i32.eqz (ref.test (ref null $ft) (local.get $func))))
+      (br_if $l (i32.eqz (ref.test (ref null noextern) (local.get $extern))))
+      (br_if $l (i32.eqz (ref.test (ref null $st) (table.get $ts (i32.const 0)))))
+      (br_if $l (i32.eqz (ref.test nullref (table.get $ts (i32.const 0)))))
+      (br_if $l (i32.eqz (ref.test (ref null $ft) (table.get $tf (i32.const 0)))))
+      (br_if $l (i32.eqz (ref.test (ref null nofunc) (table.get $tf (i32.const 0)))))
+      (br_if $l (i32.eqz (ref.test (ref null $st) (call $field))))
+      (br_if $l (i32.eqz (ref.test (ref null $at) (call $elem))))
+
+      ;; must not hold
+      (br_if $l (ref.test (ref $st) (local.get $s)))
+      (br_if $l (ref.test (ref $at) (local.get $a)))
+      (br_if $l (ref.test (ref $ft) (local.get $f)))
+      (br_if $l (ref.test (ref $st) (local.get $any)))
+      (br_if $l (ref.test (ref $st) (local.get $struct)))
+      (br_if $l (ref.test (ref $ft) (local.get $func)))
+      (br_if $l (ref.test (ref extern) (local.get $extern)))
+      (br_if $l (ref.test (ref $st) (table.get $ts (i32.const 0))))
+      (br_if $l (ref.test (ref $ft) (table.get $tf (i32.const 0))))
+      (br_if $l (ref.test (ref $st) (call $field)))
+      (br_if $l (ref.test (ref $at) (call $elem)))
+
+      (return)
+    )
+    (unreachable)
+  )
+)
+
+(assert_return (invoke "test-default"))
+
+
+;; Validation after unreachable
+
+(module
+  (type $t (struct))
+
+  (func (result i32) (unreachable) (ref.test anyref))
+  (func (result i32) (unreachable) (ref.test (ref $t)))
+  (func (result i32) (unreachable) (ref.test (ref func)))
+  (func (result i32) (unreachable) (ref.test externref))
+)
+
+(assert_invalid
+  (module (func (result i32) (unreachable) (i32.const 0) (ref.test anyref)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result i32) (unreachable) (ref.null func) (ref.test anyref)))
+  "type mismatch"
+)
+(assert_invalid
+  (module (func (result i64) (unreachable) (ref.test anyref)))
+  "type mismatch"
+)

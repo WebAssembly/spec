@@ -519,13 +519,25 @@ Memory Instructions
    However, it may be substantially slower on some hardware.
 
 
-.. _exec-load-val:
+.. _exec-load-num:
+
+$${rule-prose: Step_read/load-num-*}
+
+$${rule: {Step_read/load-num-*}}
+
+
 .. _exec-load-pack:
-.. _exec-vload-val:
 
-$${rule-prose: Step_read/load}
+$${rule-prose: Step_read/load-pack-*}
 
-$${rule: {Step_read/load-*}}
+$${rule: {Step_read/load-pack-*}}
+
+
+.. _exec-vload-num:
+
+$${rule-prose: Step_read/vload-num-*}
+
+$${rule: {Step_read/vload-num-*}}
 
 
 .. _exec-vload-pack:
@@ -556,13 +568,19 @@ $${rule-prose: Step_read/vload_lane}
 $${rule: {Step_read/vload_lane-*}}
 
 
-.. _exec-store-val:
+.. _exec-store-num:
 .. _exec-store-pack:
-.. _exec-vstore:
 
 $${rule-prose: Step/store}
 
-$${rule: {Step/store-* Step/vstore-*}}
+$${rule: {Step/store-*}}
+
+
+.. _exec-vstore:
+
+$${rule-prose: Step/vstore}
+
+$${rule: {Step/vstore-*}}
 
 
 .. _exec-vstore_lane:
@@ -1116,6 +1134,20 @@ $${rule-prose: Step_pure/vcvtop}
 $${rule: {Step_pure/vcvtop}}
 
 
+.. index:: ! contextual rules, execution
+.. _exec-ctxt:
+
+Contextual Rules
+~~~~~~~~~~~~~~~~
+
+The next :ref:`instruction <syntax-instr>` to :ref:`execute <exec-instr>` as well as the current :ref:`frame <syntax-frame>` is determined according to the following *contextual* reduction rules.
+
+$${rule: Step/ctxt-*}
+
+.. note::
+   In the prose formulation, the current instruction pointer and the current frame are implicit.
+
+
 .. index:: expression
    pair: execution; expression
    single: abstract syntax; expression
@@ -1126,10 +1158,10 @@ Expressions
 
 An :ref:`expression <syntax-expr>` is *evaluated* relative to a :ref:`current <exec-notation-textual>` :ref:`frame <syntax-frame>` pointing to its containing :ref:`module instance <syntax-moduleinst>`.
 
-$${rule-prose: Eval_expr}
+$${rule-prose-ignore: Eval_expr}
 
-$${rule: Eval_expr}
+$${rule-ignore: Eval_expr}
 
-.. note::
-   Evaluation iterates this reduction rule until reaching a value.
-   Expressions constituting :ref:`function <syntax-func>` bodies are executed during function :ref:`calls <exec-call_addr>`.
+Expression evaluation iterates single-step reduction until reaching a sequence of resulting :ref:`values <syntax-val>`.
+
+Expressions constituting :ref:`function <syntax-func>` bodies are executed during function :ref:`invocation <exec-call_addr>`.

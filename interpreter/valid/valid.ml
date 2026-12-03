@@ -157,10 +157,15 @@ let check_comptype (c : context) (ct : comptype) at =
     check_resulttype c ts1 at;
     check_resulttype c ts2 at
 
-let check_subtype (c : context) (sut : subtype) at =
+let check_subtype (c : context) (sut : subtype) x at =
   let SubT (_fin, uts, ct) = sut in
   require (List.length uts <= 1) at "multiple supertypes";
-  List.iter (fun ut -> check_typeuse c ut at) uts;
+  List.iter (fun uti ->
+    check_typeuse c uti at;
+    let xi = idx_of_typeuse uti in
+    require (xi < x) at ("forward use of type " ^ I32.to_string_u xi ^
+      " in sub type definition");
+  ) uts;
   check_comptype c ct at
 
 let check_subtype_sub (c : context) (sut : subtype) x at =
@@ -168,8 +173,6 @@ let check_subtype_sub (c : context) (sut : subtype) x at =
   List.iter (fun uti ->
     let xi = idx_of_typeuse uti in
     let SubT (fini, _, cti) = unroll_deftype (type_ c (xi @@ at)) in
-    require (xi < x) at ("forward use of type " ^ I32.to_string_u xi ^
-      " in sub type definition");
     require (fini = NoFinal) at ("sub type " ^ I32.to_string_u x ^
       " has final super type " ^ I32.to_string_u xi);
     require (match_comptype c.types ct cti) at ("sub type " ^ I32.to_string_u x ^
@@ -184,7 +187,8 @@ let check_rectype (c : context) (rt : rectype) at : context =
     with UnknownIndex x -> [type_ c (x @@ at)]  (* force error *)
   in
   let c' = {c with types = c.types @ dts} in
-  List.iter (fun st -> check_subtype c' st at) sts;
+  Lib.List32.iteri
+    (fun i st -> check_subtype c' st (Int32.add x i) at) sts;
   Lib.List32.iteri
     (fun i st -> check_subtype_sub c' st (Int32.add x i) at) sts;
   c'
