@@ -305,11 +305,11 @@ def $as_deftype(dt) = dt
 
 ;; TODO(3, rossberg): add built-in notation for comprehensions?
 
-def $tagsxt(externtype*) : tagtype*        hint(show $tags(%))    hint(macro "tagsxt")
-def $globalsxt(externtype*) : globaltype*  hint(show $globals(%)) hint(macro "globalsxt")
-def $memsxt(externtype*) : memtype*        hint(show $mems(%))    hint(macro "memsxt")
-def $tablesxt(externtype*) : tabletype*    hint(show $tables(%))  hint(macro "tablesxt")
-def $funcsxt(externtype*) : deftype*       hint(show $funcs(%))   hint(macro "funcsxt")
+def $tagsxt(externtype*) : tagtype*        hint(show $tags(%))    hint(macro "tagsxt")    hint(recfunc) hint(wfopt)
+def $globalsxt(externtype*) : globaltype*  hint(show $globals(%)) hint(macro "globalsxt") hint(recfunc) hint(wfopt)
+def $memsxt(externtype*) : memtype*        hint(show $mems(%))    hint(macro "memsxt")    hint(recfunc) hint(wfopt)
+def $tablesxt(externtype*) : tabletype*    hint(show $tables(%))  hint(macro "tablesxt")  hint(recfunc) hint(wfopt)
+def $funcsxt(externtype*) : deftype*       hint(show $funcs(%))   hint(macro "funcsxt")   hint(recfunc) hint(wfopt)
 
 def $tagsxt(eps) = eps
 def $tagsxt((TAG jt) xt*) = jt $tagsxt(xt*)
