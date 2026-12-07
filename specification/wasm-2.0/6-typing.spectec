@@ -33,7 +33,7 @@ rule Functype_ok:
   |- t_1* -> t_2* : OK
 
 rule Globaltype_ok:
-  |- MUT? t : OK
+  |- mut t : OK
 
 rule Tabletype_ok:
   |- limits reftype : OK
