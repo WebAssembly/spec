@@ -1844,7 +1844,7 @@ Note: It is not currently possible to define this behavior using Web IDL.
 
 The JS-API defines sets of builtin functions which can be imported through {{WebAssemblyCompileOptions|options}} when compiling a module. WebAssembly builtin functions mirror existing JavaScript builtins, but adapt them to be useable directly as WebAssembly functions with minimal overhead.
 
-All builtin functions are grouped into sets. Every builtin set has a <dfn for="builtin-set">|name|</dfn> that is used in {{WebAssemblyCompileOptions}}, and a <dfn for="builtin-set">|qualified name|</dfn> with a `wasm:` prefix that [=read the imports|is used during import lookup=].
+All builtin functions are grouped into sets. Every builtin set has a <dfn for="builtin-set">|name|</dfn> that is used in {{WebAssemblyCompileOptions}}, and a <dfn for="builtin-set">|qualified name|</dfn> with a `wasm:` prefix that [=read the imports|is used during import lookup=]. The same builtins may be registered under more than one [=builtin-set/name=], each of which is enabled separately.
 
 <div algorithm>
 
@@ -1937,7 +1937,7 @@ To <dfn>validate an import for builtins</dfn> with |import|, enabled builtins |b
 
 <h3 id="builtins-js-string">String Builtins</h3>
 
-String builtins adapt the interface of the [=String=] builtin object. The [=builtin-set/name=] for this set is `js/string`, and the [=builtin-set/qualified name=] is `wasm:js/string`. The [=builtin-set/name=] `js-string` (with [=builtin-set/qualified name=] `wasm:js-string`) is also registered for the same set of builtins for backwards compatibility.
+String builtins adapt the interface of the [=String=] builtin object. The [=builtin-set/name=] for this set is `js/String`, and the [=builtin-set/qualified name=] is `wasm:js/String`. The [=builtin-set/name=] `js-string` (with [=builtin-set/qualified name=] `wasm:js-string`) is also registered for the same set of builtins for backwards compatibility.
 
 Note: The algorithms in this section refer to JS builtins defined on [=String=]. These refer to the actual builtin and do not perform a dynamic lookup on the [=String=] object.
 
