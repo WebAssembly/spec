@@ -37,7 +37,7 @@ Control Instructions
 Modules
 -------
 
-In addition to the decoding rules of the core specification, a binary module is malformed if it contains any legacy exception handling instruction (:math:`\hex{06}` or :math:`\hex{09}`) and does not conform to the binary format of |Wasm30|_ extended with the legacy exception handling instructions above.
+In addition to the decoding rules of the core specification, a binary module is malformed if it contains any legacy exception handling instruction (:math:`\hex{06}` or :math:`\hex{09}`) but does not conform to the binary format of |Wasm30|_ extended with the legacy exception handling instructions above.
 
 .. note::
    This disallows combining legacy exception handling in the same module with any binary-format extensions introduced after |Wasm30|_, including encodings that decode to |Wasm30|_ abstract syntax.
