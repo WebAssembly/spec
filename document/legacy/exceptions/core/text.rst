@@ -43,7 +43,7 @@ pseudo instructions, to indicate the matching delimiters.
 Modules
 -------
 
-In addition to the parsing rules of the core specification, a text module is malformed if it contains any legacy exception handling instruction (:math:`\T{try}` or :math:`\T{rethrow}`) and does not conform to the text format of |Wasm30|_ extended with the legacy exception handling instructions above.
+In addition to the parsing rules of the core specification, a text module is malformed if it contains any legacy exception handling instruction (:math:`\T{try}` or :math:`\T{rethrow}`) but does not conform to the text format of |Wasm30|_ extended with the legacy exception handling instructions above.
 
 .. note::
    This disallows combining legacy exception handling in the same module with any text-format extensions introduced after |Wasm30|_.
