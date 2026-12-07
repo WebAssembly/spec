@@ -33,7 +33,7 @@ test(() => {
 
   // Import the modern builtin function
   builder.addImport(
-    "wasm:js/string",
+    "wasm:js/String",
     "test",
     {params: [kWasmExternRef], results: [kWasmI32]});
 
@@ -45,12 +45,13 @@ test(() => {
 
   let buffer = builder.toBuffer();
   let module = new WebAssembly.Module(buffer, {
-    builtins: ["js/string"],
+    builtins: ["js/String"],
     importedStringConstants: "constants"
   });
   let imports = WebAssembly.Module.imports(module);
 
-  // All imports that refer to a builtin module are suppressed from import
-  // reflection.
+  // Only imports that refer to an enabled builtin set are suppressed from
+  // import reflection.
   assert_equals(imports.length, 1);
+  assert_equals(imports[0].module, "wasm:js-string");
 });

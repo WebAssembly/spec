@@ -2,10 +2,10 @@
 // META: script=/wasm/jsapi/wasm-module-builder.js
 
 // A module importing the "length" string builtin and exporting it again.
-function lengthModuleBytes() {
+function lengthModuleBytes(specifier = "wasm:js-string") {
   let builder = new WasmModuleBuilder();
   builder.addImport(
-    "wasm:js-string",
+    specifier,
     "length",
     {params: [kWasmExternRef], results: [kWasmI32]});
   builder.addExportOfKind("length", kExternalFunction, 0);
@@ -22,6 +22,17 @@ test(() => {
   let instance = new WebAssembly.Instance(clone, {});
   assert_equals(instance.exports.length("abc"), 3);
 }, "Cloning a module preserves its builtins");
+
+test(() => {
+  let module = new WebAssembly.Module(lengthModuleBytes("wasm:js/String"), {
+    builtins: ["js/String"]
+  });
+  let clone = structuredClone(module);
+
+  assert_equals(WebAssembly.Module.imports(clone).length, 0);
+  let instance = new WebAssembly.Instance(clone, {});
+  assert_equals(instance.exports.length("abc"), 3);
+}, "Cloning a module preserves its js/String builtins");
 
 test(() => {
   let builder = new WasmModuleBuilder();
