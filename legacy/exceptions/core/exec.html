@@ -80,7 +80,7 @@ Instead of branch labels, their catch clauses have instruction blocks associated
 Furthermore, a <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{delegate}}\)</span> handler is associated with a label index to implicitly rewthrow to:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{llllll}
-  \def\mathdef91#1{{}}\mathdef91{catch} &amp; \href{../syntax/instructions.html#syntax-catch}{\mathit{catch}} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+  \def\mathdef93#1{{}}\mathdef93{catch} &amp; \href{../syntax/instructions.html#syntax-catch}{\mathit{catch}} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
     \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch}}~\href{../syntax/modules.html#syntax-tagidx}{\mathit{tagidx}}~\href{../syntax/instructions.html#syntax-instr}{\mathit{instr}}^\ast \\ &amp;&amp;|&amp;
     \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch\_all}}~\href{../syntax/modules.html#syntax-tagidx}{\mathit{tagidx}}~\href{../syntax/instructions.html#syntax-instr}{\mathit{instr}}^\ast \\ &amp;&amp;|&amp;
     \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{delegate}}~\href{../syntax/modules.html#syntax-labelidx}{\mathit{labelidx}} \\
@@ -91,7 +91,7 @@ Furthermore, a <span class="math notranslate nohighlight">\(\href{../syntax/inst
 <p>Administrative instructions are extended with the <span class="math notranslate nohighlight">\(\href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}\)</span> instruction that models exceptions caught by legacy exception handlers.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{llcl}
-\def\mathdef91#1{{}}\mathdef91{administrative instruction} &amp; \href{../syntax/instructions.html#syntax-instr}{\mathit{instr}} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+\def\mathdef93#1{{}}\mathdef93{administrative instruction} &amp; \href{../syntax/instructions.html#syntax-instr}{\mathit{instr}} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
   \href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}_n\{\href{../exec/runtime.html#syntax-exnaddr}{\mathit{exnaddr}}\}~\href{../syntax/instructions.html#syntax-instr}{\mathit{instr}}^\ast~\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{end}} \\
 \end{array}\end{split}\]</div>
 <section id="block-contexts">
@@ -99,7 +99,7 @@ Furthermore, a <span class="math notranslate nohighlight">\(\href{../syntax/inst
 <p>Block contexts are extended to include <span class="math notranslate nohighlight">\(\href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}\)</span> instructions:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{llll}
-\def\mathdef91#1{{}}\mathdef91{block contexts} &amp; \href{../exec/runtime.html#syntax-ctxt-block}{B}^k &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+\def\mathdef93#1{{}}\mathdef93{block contexts} &amp; \href{../exec/runtime.html#syntax-ctxt-block}{B}^k &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
   \href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}_n~\{\href{../exec/runtime.html#syntax-exnaddr}{\mathit{exnaddr}}\}~\href{../exec/runtime.html#syntax-ctxt-block}{B}^k~\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{end}} \\
 \end{array}\end{split}\]</div>
 </section>
@@ -108,7 +108,7 @@ Furthermore, a <span class="math notranslate nohighlight">\(\href{../syntax/inst
 <p>Throw contexts are also extended to include <span class="math notranslate nohighlight">\(\href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}\)</span> instructions:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{llll}
-\def\mathdef91#1{{}}\mathdef91{throw contexts} &amp; \href{../exec/runtime.html#syntax-ctxt-throw}{T} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+\def\mathdef93#1{{}}\mathdef93{throw contexts} &amp; \href{../exec/runtime.html#syntax-ctxt-throw}{T} &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
   \href{../exec/runtime.html#syntax-caught}{\mathsf{caught}}_n\{\href{../exec/runtime.html#syntax-exnaddr}{\mathit{exnaddr}}\}~\href{../exec/runtime.html#syntax-ctxt-throw}{T}~\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{end}} \\
 \end{array}\end{split}\]</div>
 </section>

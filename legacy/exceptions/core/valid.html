@@ -77,8 +77,8 @@
 <p>The context is enriched with an additional flag on label types:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{llll}
-\def\mathdef293#1{{}}\mathdef293{labeltype} &amp; \href{../valid/conventions.html#context}{\mathit{labeltype}} &amp; ::= &amp; \href{../valid/conventions.html#context}{\mathsf{catch}}^?~\href{../syntax/types.html#syntax-resulttype}{\mathit{resulttype}} \\
-\def\mathdef293#1{{}}\mathdef293{context} &amp; C &amp;::=&amp;
+\def\mathdef295#1{{}}\mathdef295{labeltype} &amp; \href{../valid/conventions.html#context}{\mathit{labeltype}} &amp; ::= &amp; \href{../valid/conventions.html#context}{\mathsf{catch}}^?~\href{../syntax/types.html#syntax-resulttype}{\mathit{resulttype}} \\
+\def\mathdef295#1{{}}\mathdef295{context} &amp; C &amp;::=&amp;
   \{ \dots, \href{../valid/conventions.html#context}{\mathsf{labels}}~\href{../valid/conventions.html#context}{\mathit{labeltype}}^\ast, \dots \}
 \end{array}\end{split}\]</div>
 <p>Existing typing rules are adjusted as follows:</p>
@@ -187,6 +187,25 @@ C \href{../valid/instructions.html#valid-instr-seq}{\vdash} \href{../syntax/inst
 </div>
 </section>
 </section>
+</section>
+<section id="modules">
+<span id="valid-module"></span><h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">¶</a></h2>
+<p>In addition to the module validation rules of the core specification, a module that contains any legacy exception handling instruction (<span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{try}}\)</span>, in either its <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch}}\)</span>/<span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch\_all}}\)</span> or <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{delegate}}\)</span> form, or <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{rethrow}}\)</span>) anywhere in the module (including in unreachable code) is only valid if:</p>
+<ul class="simple">
+<li><p>It is valid according to <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> extended with the legacy exception handling instructions defined in this document, and</p></li>
+<li><p>It contains none of the following standard exception handling constructs from <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> anywhere in the module (including in type definitions, imports, definitions, expressions, or unreachable code):</p>
+<ul>
+<li><p>The abstract heap types <span class="math notranslate nohighlight">\(\href{../syntax/types.html#syntax-heaptype}{\mathsf{exn}}\)</span> and <span class="math notranslate nohighlight">\(\href{../syntax/types.html#syntax-heaptype}{\mathsf{noexn}}\)</span> (including the shorthand reference types <span class="math notranslate nohighlight">\(\href{../syntax/types.html#syntax-reftype}{\mathsf{exnref}}\)</span> and <span class="math notranslate nohighlight">\(\href{../syntax/types.html#syntax-reftype}{\mathsf{nullexnref}}\)</span>).</p></li>
+<li><p>The instructions <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{try\_table}}\)</span> and <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{throw\_ref}}\)</span>.</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Exception tags (tag definitions, imports, and exports) and the <span class="math notranslate nohighlight">\(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{throw}}\)</span> instruction are part of <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> and shared between legacy and standard exception handling; they are not themselves legacy exception handling instructions. They may be used in modules with legacy exception handling as well as in modules using standard exception handling or features introduced after <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a>.</p>
+<p>Modules that do not contain any legacy exception handling instructions are unaffected by this restriction, and legacy and newer modules may continue to interoperate across module boundaries.</p>
+<p>Binary-format and text-format extensions introduced after <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> are likewise disallowed in modules using legacy exception handling as part of <a class="reference internal" href="binary.html#binary-module"><span class="std std-ref">binary module decoding</span></a> and <a class="reference internal" href="text.html#text-module"><span class="std std-ref">text module parsing</span></a>.</p>
+</div>
 </section>
 </section>
 

@@ -78,21 +78,30 @@
 pseudo instructions, to indicate the matching delimiters.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{array}{&#64;{}llclll}
-\def\mathdef247#1{{}}\mathdef247{block instruction} &amp; \href{../text/instructions.html#text-blockinstr}{\mathtt{blockinstr}}_I &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
-  \def\mathdef286#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef286{try}~~I'{:}\href{../text/instructions.html#text-label}{\mathtt{label}}_I~~\mathit{bt}{:}\href{../text/instructions.html#text-blocktype}{\mathtt{blocktype}}~~(\mathit{in}_1{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast~~\\&amp;&amp;&amp;
-    (\def\mathdef287#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef287{catch}~~\href{../text/values.html#text-id}{\mathtt{id}}_1^?~~x{:}\href{../text/modules.html#text-tagidx}{\mathtt{tagidx}}_I~~(\mathit{in}_2{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast)^\ast~~ \\&amp;&amp;&amp;
-    (\def\mathdef288#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef288{catch\_all}~~\href{../text/values.html#text-id}{\mathtt{id}}_1^?~~(\mathit{in}_3{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast)^?~~ \\&amp;&amp;&amp;
-    \def\mathdef289#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef289{end}~~\href{../text/values.html#text-id}{\mathtt{id}}_2^?
+\def\mathdef249#1{{}}\mathdef249{block instruction} &amp; \href{../text/instructions.html#text-blockinstr}{\mathtt{blockinstr}}_I &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+  \def\mathdef288#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef288{try}~~I'{:}\href{../text/instructions.html#text-label}{\mathtt{label}}_I~~\mathit{bt}{:}\href{../text/instructions.html#text-blocktype}{\mathtt{blocktype}}~~(\mathit{in}_1{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast~~\\&amp;&amp;&amp;
+    (\def\mathdef289#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef289{catch}~~\href{../text/values.html#text-id}{\mathtt{id}}_1^?~~x{:}\href{../text/modules.html#text-tagidx}{\mathtt{tagidx}}_I~~(\mathit{in}_2{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast)^\ast~~ \\&amp;&amp;&amp;
+    (\def\mathdef290#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef290{catch\_all}~~\href{../text/values.html#text-id}{\mathtt{id}}_1^?~~(\mathit{in}_3{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast)^?~~ \\&amp;&amp;&amp;
+    \def\mathdef291#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef291{end}~~\href{../text/values.html#text-id}{\mathtt{id}}_2^?
     \\ &amp;&amp;&amp;\qquad \Rightarrow\quad \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{try}}~\mathit{bt}~\mathit{in}_1^\ast~(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch}}~x~\mathit{in}_2^\ast)^\ast~(\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{catch\_all}}~\mathit{in}_3^\ast)^?~\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{end}}
     \\ &amp;&amp;&amp;\qquad\qquad (\mathrel{\mbox{if}} \href{../text/values.html#text-id}{\mathtt{id}}_1^? = \epsilon \vee \href{../text/values.html#text-id}{\mathtt{id}}_1^? = \href{../text/instructions.html#text-label}{\mathtt{label}}, \href{../text/values.html#text-id}{\mathtt{id}}_2^? = \epsilon \vee \href{../text/values.html#text-id}{\mathtt{id}}_2^? = \href{../text/instructions.html#text-label}{\mathtt{label}}) \\ &amp;&amp;|&amp;
-  \def\mathdef290#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef290{try}~~I'{:}\href{../text/instructions.html#text-label}{\mathtt{label}}_I~~\mathit{bt}{:}\href{../text/instructions.html#text-blocktype}{\mathtt{blocktype}}~~(\mathit{in}_1{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast~~ \\&amp;&amp;&amp;
-    \def\mathdef291#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef291{delegate}~~l{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I~~\mathit{l}{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I
+  \def\mathdef292#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef292{try}~~I'{:}\href{../text/instructions.html#text-label}{\mathtt{label}}_I~~\mathit{bt}{:}\href{../text/instructions.html#text-blocktype}{\mathtt{blocktype}}~~(\mathit{in}_1{:}\href{../text/instructions.html#text-instr}{\mathtt{instr}}_{I'})^\ast~~ \\&amp;&amp;&amp;
+    \def\mathdef293#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef293{delegate}~~l{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I~~\mathit{l}{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I
     \\ &amp;&amp;&amp;\qquad \Rightarrow\quad \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{try}}~\mathit{bt}~\mathit{in}_1^\ast~\href{../syntax/instructions.html#syntax-instr-control}{\mathsf{delegate}}~l
     \qquad\quad~~ (\mathrel{\mbox{if}} \href{../text/values.html#text-id}{\mathtt{id}}^? = \epsilon \vee \href{../text/values.html#text-id}{\mathtt{id}}^? = \href{../text/instructions.html#text-label}{\mathtt{label}}) \\
-\def\mathdef247#1{{}}\mathdef247{plain instruction} &amp; \href{../text/instructions.html#text-plaininstr}{\mathtt{plaininstr}}_I &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
-  \def\mathdef292#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef292{rethrow}~~l{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I \quad\Rightarrow\quad \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{rethrow}}~l \\
+\def\mathdef249#1{{}}\mathdef249{plain instruction} &amp; \href{../text/instructions.html#text-plaininstr}{\mathtt{plaininstr}}_I &amp;::=&amp; \dots \\ &amp;&amp;|&amp;
+  \def\mathdef294#1{\mbox{‘}\mathtt{#1}\mbox{’}}\mathdef294{rethrow}~~l{:}\href{../text/modules.html#text-labelidx}{\mathtt{labelidx}}_I \quad\Rightarrow\quad \href{../syntax/instructions.html#syntax-instr-control}{\mathsf{rethrow}}~l \\
 \end{array}\end{split}\]</div>
 </section>
+</section>
+<section id="modules">
+<span id="text-module"></span><h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">¶</a></h2>
+<p>In addition to the parsing rules of the core specification, a text module is malformed if it contains any legacy exception handling instruction (<span class="math notranslate nohighlight">\(\mathtt{try}\)</span> or <span class="math notranslate nohighlight">\(\mathtt{rethrow}\)</span>) but does not conform to the text format of <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> extended with the legacy exception handling instructions above.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This disallows combining legacy exception handling in the same module with any text-format extensions introduced after <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a>.</p>
+<p>Standard exception handling constructs from <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> are disallowed in modules using legacy exception handling during <a class="reference internal" href="valid.html#valid-module"><span class="std std-ref">module validation</span></a>.</p>
+</div>
 </section>
 </section>
 

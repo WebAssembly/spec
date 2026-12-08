@@ -90,6 +90,15 @@
 \end{array}\end{split}\]</div>
 </section>
 </section>
+<section id="modules">
+<span id="binary-module"></span><h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">¶</a></h2>
+<p>In addition to the decoding rules of the core specification, a binary module is malformed if it contains any legacy exception handling instruction (<span class="math notranslate nohighlight">\(\def\mathdef91#1{\mathtt{0x#1}}\mathdef91{06}\)</span> or <span class="math notranslate nohighlight">\(\def\mathdef92#1{\mathtt{0x#1}}\mathdef92{09}\)</span>) but does not conform to the binary format of <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> extended with the legacy exception handling instructions above.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This disallows combining legacy exception handling in the same module with any binary-format extensions introduced after <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a>, including encodings that decode to <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> abstract syntax.</p>
+<p>Standard exception handling constructs from <a class="reference external" href="https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf">WebAssembly 3.0</a> are disallowed in modules using legacy exception handling during <a class="reference internal" href="valid.html#valid-module"><span class="std std-ref">module validation</span></a>.</p>
+</div>
+</section>
 </section>
 
 
