@@ -36,3 +36,16 @@ pseudo instructions, to indicate the matching delimiters.
    \production{plain instruction} & \Tplaininstr_I &::=& \dots \\ &&|&
      \text{rethrow}~~l{:}\Tlabelidx_I \quad\Rightarrow\quad \RETHROW~l \\
    \end{array}
+
+
+.. _text-module:
+
+Modules
+-------
+
+In addition to the parsing rules of the core specification, a text module is malformed if it contains any legacy exception handling instruction (:math:`\T{try}` or :math:`\T{rethrow}`) but does not conform to the text format of |Wasm30|_ extended with the legacy exception handling instructions above.
+
+.. note::
+   This disallows combining legacy exception handling in the same module with any text-format extensions introduced after |Wasm30|_.
+
+   Standard exception handling constructs from |Wasm30|_ are disallowed in modules using legacy exception handling during :ref:`module validation <valid-module>`.

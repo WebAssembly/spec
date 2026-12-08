@@ -9,6 +9,9 @@
 .. |WasmIssues| replace:: |issuelink|
 .. _WasmIssues: |issuelink|
 
+.. |Wasm30| replace:: WebAssembly 3.0
+.. _Wasm30: https://webassembly.github.io/spec/versions/core/WebAssembly-3.0.pdf
+
 .. |IEEE754| replace:: IEEE 754
 .. _IEEE754: https://ieeexplore.ieee.org/document/8766229
 
@@ -196,6 +199,9 @@
 .. |FUNCREF| mathdef:: \xref{syntax/types}{syntax-reftype}{\K{funcref}}
 .. |EXTERNREF| mathdef:: \xref{syntax/types}{syntax-reftype}{\K{externref}}
 .. |EXNREF| mathdef:: \xref{syntax/types}{syntax-reftype}{\K{exnref}}
+.. |NULLEXNREF| mathdef:: \xref{syntax/types}{syntax-reftype}{\K{nullexnref}}
+.. |EXN| mathdef:: \xref{syntax/types}{syntax-heaptype}{\K{exn}}
+.. |NOEXN| mathdef:: \xref{syntax/types}{syntax-heaptype}{\K{noexn}}
 
 .. |MVAR| mathdef:: \xref{syntax/types}{syntax-mut}{\K{var}}
 .. |MCONST| mathdef:: \xref{syntax/types}{syntax-mut}{\K{const}}
