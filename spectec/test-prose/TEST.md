@@ -8797,7 +8797,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{splat}}`, then:
+   #. Else if :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{splat}}`, then:
 
       1) Let :math:`({N}{\mathsf{\_}}{\mathsf{splat}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
@@ -8815,9 +8815,11 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{zero}}`, then:
+   #. Else:
 
-      1) Let :math:`({N}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
+      1) Assert: Due to validation, :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{zero}}`.
+
+      #) Let :math:`({N}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
       #) If :math:`i + {\mathit{ao}}{.}\mathsf{offset} + N / 8 > {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|}`, then:
 
@@ -11695,17 +11697,19 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Let :math:`{{\mathit{valtype}}_0^?}` be the block type :math:`{\mathit{blocktype}}`.
 
-   #. If :math:`{{\mathit{valtype}}_0^?}` is defined, then:
+   #. Assert: Due to validation, :math:`{{\mathit{valtype}}_0^?}` is defined.
 
-      1) Let :math:`t` be :math:`{{\mathit{valtype}}_0^?}`.
+   #. Let :math:`t` be :math:`{{\mathit{valtype}}_0^?}`.
 
-      #) Return :math:`\epsilon~\rightarrow~t`.
+   #. Return :math:`\epsilon~\rightarrow~t`.
 
-#. Assert: Due to validation, :math:`{\mathit{blocktype}}` is some :math:`{\mathit{typeidx}}`.
+#. Else:
 
-#. Let :math:`x` be the block type :math:`{\mathit{blocktype}}`.
+   a. Assert: Due to validation, :math:`{\mathit{blocktype}}` is some :math:`{\mathit{typeidx}}`.
 
-#. Return :math:`z{.}\mathsf{types}{}[x]`.
+   #. Let :math:`x` be the block type :math:`{\mathit{blocktype}}`.
+
+   #. Return :math:`z{.}\mathsf{types}{}[x]`.
 
 
 :math:`{\mathrm{funcs}}({{\mathit{externaddr}''}^\ast})`
@@ -14042,7 +14046,7 @@ Step_read/vload V128 vloadop_? ao
     4) Let Jnn be $jsize^-1((M * 2)).
     5) Let c be $inv_lanes_(Jnn X N, $extend__(M, $jsize(Jnn), sx, j)^N).
     6) Push the value (V128.CONST c) to the stack.
-  c. If vloadop_0 is some SPLAT, then:
+  c. Else if vloadop_0 is some SPLAT, then:
     1) Let (SPLAT N) be vloadop_0.
     2) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, 0).BYTES|), then:
       a) Trap.
@@ -14051,13 +14055,14 @@ Step_read/vload V128 vloadop_? ao
     5) Let j be $ibytes__1^-1(N, $mem(z, 0).BYTES[(i + ao.OFFSET) : (N / 8)]).
     6) Let c be $inv_lanes_(Jnn X M, j^M).
     7) Push the value (V128.CONST c) to the stack.
-  d. If vloadop_0 is some ZERO, then:
-    1) Let (ZERO N) be vloadop_0.
-    2) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, 0).BYTES|), then:
+  d. Else:
+    1) Assert: Due to validation, vloadop_0 is some ZERO.
+    2) Let (ZERO N) be vloadop_0.
+    3) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, 0).BYTES|), then:
       a) Trap.
-    3) Let j be $ibytes__1^-1(N, $mem(z, 0).BYTES[(i + ao.OFFSET) : (N / 8)]).
-    4) Let c be $extend__(N, 128, U, j).
-    5) Push the value (V128.CONST c) to the stack.
+    4) Let j be $ibytes__1^-1(N, $mem(z, 0).BYTES[(i + ao.OFFSET) : (N / 8)]).
+    5) Let c be $extend__(N, 128, U, j).
+    6) Push the value (V128.CONST c) to the stack.
 
 Step_read/vload_lane V128 N ao j
 1. Let z be the current state.
@@ -15419,12 +15424,13 @@ blocktype z blocktype
   a. Return [] -> [].
 2. If blocktype is some _RESULT, then:
   a. Let (_RESULT valtype_0?) be blocktype.
-  b. If valtype_0? is defined, then:
-    1) Let ?(t) be valtype_0?.
-    2) Return [] -> [t].
-3. Assert: Due to validation, blocktype is some _IDX.
-4. Let (_IDX x) be blocktype.
-5. Return $type(z, x).
+  b. Assert: Due to validation, valtype_0? is defined.
+  c. Let ?(t) be valtype_0?.
+  d. Return [] -> [t].
+3. Else:
+  a. Assert: Due to validation, blocktype is some _IDX.
+  b. Let (_IDX x) be blocktype.
+  c. Return $type(z, x).
 
 funcs externaddr''*
 1. If (externaddr''* = []), then:
@@ -22552,7 +22558,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{splat}}`, then:
+   #. Else if :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{splat}}`, then:
 
       1) Let :math:`({N}{\mathsf{\_}}{\mathsf{splat}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
@@ -22570,9 +22576,11 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{zero}}`, then:
+   #. Else:
 
-      1) Let :math:`({N}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
+      1) Assert: Due to validation, :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{zero}}`.
+
+      #) Let :math:`({N}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
       #) If :math:`i + {\mathit{ao}}{.}\mathsf{offset} + N / 8 > {|z{.}\mathsf{mems}{}[x]{.}\mathsf{bytes}|}`, then:
 
@@ -23399,9 +23407,11 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Enter the block :math:`{{\mathit{instr}}^\ast}` with the :math:`\mathsf{label}` :math:`L`.
 
-#. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`, then:
+#. Else:
 
-   a. Let :math:`{\mathit{hf}}` be :math:`{\mathit{fi}}{.}\mathsf{code}`.
+   a. Assert: Due to validation, :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`.
+
+   #. Let :math:`{\mathit{hf}}` be :math:`{\mathit{fi}}{.}\mathsf{code}`.
 
    #. Assert: Due to validation, the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}` is some :math:`\mathsf{func}~{\mathit{resulttype}} \rightarrow {\mathit{resulttype}}`.
 
@@ -23411,19 +23421,19 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Pop the values :math:`{{\mathit{val}}^{n}}` from the stack.
 
-   #. If :math:`{|{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}|} > 0`, then:
+   #. Assert: Due to validation, :math:`{|{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}|} > 0`.
 
-      1) If an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}` is some :math:`({\mathit{store}}, {\mathit{result}})`, then:
+   #. If an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}` is some :math:`({\mathit{store}}, {\mathit{result}})`, then:
 
-         a) Let :math:`(({s'}, {\mathit{result}}))` be the destructuring of an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`.
+      1) Let :math:`(({s'}, {\mathit{result}}))` be the destructuring of an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`.
 
-         #) Execute the sequence :math:`{\mathit{result}}`.
+      #) Execute the sequence :math:`{\mathit{result}}`.
 
-      #) If :math:`\mathsf{bot}` is contained in :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`, then:
+   #. If :math:`\mathsf{bot}` is contained in :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`, then:
 
-         a) Push the values :math:`{{\mathit{val}}^{n}}` to the stack.
+      1) Push the values :math:`{{\mathit{val}}^{n}}` to the stack.
 
-         #) Execute the instruction :math:`(\mathsf{call\_addr}~a)`.
+      #) Execute the instruction :math:`(\mathsf{call\_addr}~a)`.
 
 
 :math:`\mathsf{throw}~x`
@@ -33131,7 +33141,7 @@ Step_read/vload V128 vloadop_? x ao
     4) Let Jnn be $jsizenn^-1((K * 2)).
     5) Let c be $inv_lanes_(Jnn X M, $extend__(K, $jsizenn(Jnn), sx, j)^M).
     6) Push the value (V128.CONST c) to the stack.
-  c. If vloadop_0 is some SPLAT, then:
+  c. Else if vloadop_0 is some SPLAT, then:
     1) Let (SPLAT N) be vloadop_0.
     2) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, x).BYTES|), then:
       a) Trap.
@@ -33140,13 +33150,14 @@ Step_read/vload V128 vloadop_? x ao
     5) Let j be $ibytes__1^-1(N, $mem(z, x).BYTES[(i + ao.OFFSET) : (N / 8)]).
     6) Let c be $inv_lanes_(Jnn X M, j^M).
     7) Push the value (V128.CONST c) to the stack.
-  d. If vloadop_0 is some ZERO, then:
-    1) Let (ZERO N) be vloadop_0.
-    2) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, x).BYTES|), then:
+  d. Else:
+    1) Assert: Due to validation, vloadop_0 is some ZERO.
+    2) Let (ZERO N) be vloadop_0.
+    3) If (((i + ao.OFFSET) + (N / 8)) > |$mem(z, x).BYTES|), then:
       a) Trap.
-    3) Let j be $ibytes__1^-1(N, $mem(z, x).BYTES[(i + ao.OFFSET) : (N / 8)]).
-    4) Let c be $extend__(N, 128, U, j).
-    5) Push the value (V128.CONST c) to the stack.
+    4) Let j be $ibytes__1^-1(N, $mem(z, x).BYTES[(i + ao.OFFSET) : (N / 8)]).
+    5) Let c be $extend__(N, 128, U, j).
+    6) Push the value (V128.CONST c) to the stack.
 
 Step_read/vload_lane V128 N x ao j
 1. Let z be the current state.
@@ -33542,19 +33553,20 @@ Step/call_addr a
   h. Let f be { LOCALS: ?(val)^n :: $default_(t)*; MODULE: fi.MODULE }.
   i. Push the frame (FRAME_ m { f }) to the stack.
   j. Enter instr* with label (LABEL_ m { [] }).
-4. If fi.CODE is some _HOSTFUNC, then:
-  a. Let (_HOSTFUNC hf) be fi.CODE.
-  b. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
-  c. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
-  d. Assert: Due to validation, there are at least n values on the top of the stack.
-  e. Pop the values val^n from the stack.
-  f. If (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0), then:
-    1) If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
-      a) Let (RES s' result) be an element of $hostcall((_HOSTFUNC hf), s, val^n).
-      b) Execute the sequence $lift_result(result).
-    2) If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
-      a) Push the values val^n to the stack.
-      b) Execute the instruction (CALL_ADDR a).
+4. Else:
+  a. Assert: Due to validation, fi.CODE is some _HOSTFUNC.
+  b. Let (_HOSTFUNC hf) be fi.CODE.
+  c. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
+  d. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
+  e. Assert: Due to validation, there are at least n values on the top of the stack.
+  f. Pop the values val^n from the stack.
+  g. Assert: Due to validation, (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0).
+  h. If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
+    1) Let (RES s' result) be an element of $hostcall((_HOSTFUNC hf), s, val^n).
+    2) Execute the sequence $lift_result(result).
+  i. If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
+    1) Push the values val^n to the stack.
+    2) Execute the instruction (CALL_ADDR a).
 
 Step/throw x
 1. Let z be the current state.
