@@ -23365,71 +23365,65 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 .............................
 
 
-1. Let :math:`z` be the current state.
+1. Assert: Due to validation, :math:`a < {|s{.}\mathsf{funcs}|}`.
 
-#. If :math:`a < {|z{.}\mathsf{funcs}|}`, then:
+#. Let :math:`{\mathit{fi}}` be the function instance :math:`s{.}\mathsf{funcs}{}[a]`.
 
-   a. Let :math:`{\mathit{fi}}` be the function instance :math:`z{.}\mathsf{funcs}{}[a]`.
+#. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathsf{func}~{\mathit{typeidx}}~{{\mathit{local}}^\ast}~{\mathit{expr}}`, then:
 
-   #. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathsf{func}~{\mathit{typeidx}}~{{\mathit{local}}^\ast}~{\mathit{expr}}`, then:
+   a. Let :math:`(\mathsf{func}~x~{{\mathit{local}}_0^\ast}~{{\mathit{instr}}^\ast})` be the destructuring of :math:`{\mathit{fi}}{.}\mathsf{code}`.
 
-      1) Let :math:`(\mathsf{func}~x~{{\mathit{local}}_0^\ast}~{{\mathit{instr}}^\ast})` be the destructuring of :math:`{\mathit{fi}}{.}\mathsf{code}`.
+   #. Let :math:`{t^\ast}` be the value type sequence :math:`\epsilon`.
 
-      #) Let :math:`{t^\ast}` be the value type sequence :math:`\epsilon`.
+   #. For each :math:`{\mathit{local}}_0` in :math:`{{\mathit{local}}_0^\ast}`, do:
 
-      #) For each :math:`{\mathit{local}}_0` in :math:`{{\mathit{local}}_0^\ast}`, do:
+      1) Let :math:`(\mathsf{local}~t)` be the destructuring of :math:`{\mathit{local}}_0`.
 
-         a) Let :math:`(\mathsf{local}~t)` be the destructuring of :math:`{\mathit{local}}_0`.
+      #) Append :math:`t` to :math:`{t^\ast}`.
 
-         #) Append :math:`t` to :math:`{t^\ast}`.
+   #. Assert: Due to validation, the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}` is some :math:`\mathsf{func}~{\mathit{resulttype}} \rightarrow {\mathit{resulttype}}`.
 
-      #) Assert: Due to validation, the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}` is some :math:`\mathsf{func}~{\mathit{resulttype}} \rightarrow {\mathit{resulttype}}`.
+   #. Let :math:`(\mathsf{func}~{t_1^{n}}~\rightarrow~{t_2^{m}})` be the destructuring of the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}`.
 
-      #) Let :math:`(\mathsf{func}~{t_1^{n}}~\rightarrow~{t_2^{m}})` be the destructuring of the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}`.
+   #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
-      #) Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
+   #. Pop the values :math:`{{\mathit{val}}^{n}}` from the stack.
 
-      #) Pop the values :math:`{{\mathit{val}}^{n}}` from the stack.
+   #. Let :math:`f` be the frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^{n}}~{{{\mathrm{default}}}_{t}^\ast},\;\allowbreak \mathsf{module}~{\mathit{fi}}{.}\mathsf{module} \}`.
 
-      #) Let :math:`f` be the frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^{n}}~{{{\mathrm{default}}}_{t}^\ast},\;\allowbreak \mathsf{module}~{\mathit{fi}}{.}\mathsf{module} \}`.
+   #. Let :math:`{f'}` be the :math:`\mathsf{frame}` :math:`f` whose arity is :math:`m`.
 
-      #) Let :math:`{f'}` be the :math:`\mathsf{frame}` :math:`f` whose arity is :math:`m`.
+   #. Push the :math:`\mathsf{frame}` :math:`{f'}`.
 
-      #) Push the :math:`\mathsf{frame}` :math:`{f'}`.
+   #. Let :math:`L` be the :math:`\mathsf{label}` whose arity is :math:`m` and whose continuation is the end of the block.
 
-      #) Let :math:`L` be the :math:`\mathsf{label}` whose arity is :math:`m` and whose continuation is the end of the block.
+   #. Enter the block :math:`{{\mathit{instr}}^\ast}` with the :math:`\mathsf{label}` :math:`L`.
 
-      #) Enter the block :math:`{{\mathit{instr}}^\ast}` with the :math:`\mathsf{label}` :math:`L`.
+#. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`, then:
 
-#. If :math:`a < {|s{.}\mathsf{funcs}|}`, then:
+   a. Let :math:`{\mathit{hf}}` be :math:`{\mathit{fi}}{.}\mathsf{code}`.
 
-   a. Let :math:`{\mathit{fi}}` be the function instance :math:`s{.}\mathsf{funcs}{}[a]`.
+   #. Assert: Due to validation, the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}` is some :math:`\mathsf{func}~{\mathit{resulttype}} \rightarrow {\mathit{resulttype}}`.
 
-   #. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`, then:
+   #. Let :math:`(\mathsf{func}~{t_1^{n}}~\rightarrow~{t_2^{m}})` be the destructuring of the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}`.
 
-      1) Let :math:`{\mathit{hf}}` be :math:`{\mathit{fi}}{.}\mathsf{code}`.
+   #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
-      #) Assert: Due to validation, the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}` is some :math:`\mathsf{func}~{\mathit{resulttype}} \rightarrow {\mathit{resulttype}}`.
+   #. Pop the values :math:`{{\mathit{val}}^{n}}` from the stack.
 
-      #) Let :math:`(\mathsf{func}~{t_1^{n}}~\rightarrow~{t_2^{m}})` be the destructuring of the :ref:`expansion <aux-expand-deftype>` of :math:`{\mathit{fi}}{.}\mathsf{type}`.
+   #. If :math:`{|{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}|} > 0`, then:
 
-      #) Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
+      1) If an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}` is some :math:`({\mathit{store}}, {\mathit{result}})`, then:
 
-      #) Pop the values :math:`{{\mathit{val}}^{n}}` from the stack.
+         a) Let :math:`(({s'}, {\mathit{result}}))` be the destructuring of an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`.
 
-      #) If :math:`{|{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}|} > 0`, then:
+         #) Execute the sequence :math:`{\mathit{result}}`.
 
-         a) If an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}` is some :math:`({\mathit{store}}, {\mathit{result}})`, then:
+      #) If :math:`\mathsf{bot}` is contained in :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`, then:
 
-            1. Let :math:`(({s'}, {\mathit{result}}))` be the destructuring of an element of :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`.
+         a) Push the values :math:`{{\mathit{val}}^{n}}` to the stack.
 
-            #. Execute the sequence :math:`{\mathit{result}}`.
-
-         #) If :math:`\mathsf{bot}` is contained in :math:`{{\mathit{hf}}}{(s, {{\mathit{val}}^{n}})}`, then:
-
-            1. Push the values :math:`{{\mathit{val}}^{n}}` to the stack.
-
-            #. Execute the instruction :math:`(\mathsf{call\_addr}~a)`.
+         #) Execute the instruction :math:`(\mathsf{call\_addr}~a)`.
 
 
 :math:`\mathsf{throw}~x`
@@ -33533,37 +33527,34 @@ Step_read/array.init_data x y
   a. Do nothing.
 
 Step/call_addr a
-1. Let z be the current state.
-2. If (a < |$s(z).FUNCS|), then:
-  a. Let fi be $s(z).FUNCS[a].
-  b. If fi.CODE is some FUNC, then:
-    1) Let (FUNC x local_0* instr*) be fi.CODE.
-    2) Let t* be [].
-    3) For each local_0 in local_0*, do:
-      a) Let (LOCAL t) be local_0.
-      b) Append t to the t*.
-    4) Assert: Due to validation, $Expand(fi.TYPE) is some ->.
-    5) Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
-    6) Assert: Due to validation, there are at least n values on the top of the stack.
-    7) Pop the values val^n from the stack.
-    8) Let f be { LOCALS: ?(val)^n :: $default_(t)*; MODULE: fi.MODULE }.
-    9) Push the frame (FRAME_ m { f }) to the stack.
-    10) Enter instr* with label (LABEL_ m { [] }).
-3. If (a < |s.FUNCS|), then:
-  a. Let fi be s.FUNCS[a].
-  b. If fi.CODE is some _HOSTFUNC, then:
-    1) Let (_HOSTFUNC hf) be fi.CODE.
-    2) Assert: Due to validation, $Expand(fi.TYPE) is some ->.
-    3) Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
-    4) Assert: Due to validation, there are at least n values on the top of the stack.
-    5) Pop the values val^n from the stack.
-    6) If (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0), then:
-      a) If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
-        1. Let (RES s' result) be an element of $hostcall((_HOSTFUNC hf), s, val^n).
-        2. Execute the sequence $lift_result(result).
-      b) If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
-        1. Push the values val^n to the stack.
-        2. Execute the instruction (CALL_ADDR a).
+1. Assert: Due to validation, (a < |s.FUNCS|).
+2. Let fi be s.FUNCS[a].
+3. If fi.CODE is some FUNC, then:
+  a. Let (FUNC x local_0* instr*) be fi.CODE.
+  b. Let t* be [].
+  c. For each local_0 in local_0*, do:
+    1) Let (LOCAL t) be local_0.
+    2) Append t to the t*.
+  d. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
+  e. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
+  f. Assert: Due to validation, there are at least n values on the top of the stack.
+  g. Pop the values val^n from the stack.
+  h. Let f be { LOCALS: ?(val)^n :: $default_(t)*; MODULE: fi.MODULE }.
+  i. Push the frame (FRAME_ m { f }) to the stack.
+  j. Enter instr* with label (LABEL_ m { [] }).
+4. If fi.CODE is some _HOSTFUNC, then:
+  a. Let (_HOSTFUNC hf) be fi.CODE.
+  b. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
+  c. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
+  d. Assert: Due to validation, there are at least n values on the top of the stack.
+  e. Pop the values val^n from the stack.
+  f. If (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0), then:
+    1) If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
+      a) Let (RES s' result) be an element of $hostcall((_HOSTFUNC hf), s, val^n).
+      b) Execute the sequence $lift_result(result).
+    2) If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
+      a) Push the values val^n to the stack.
+      b) Execute the instruction (CALL_ADDR a).
 
 Step/throw x
 1. Let z be the current state.
