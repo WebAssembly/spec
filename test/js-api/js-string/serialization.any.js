@@ -24,15 +24,15 @@ test(() => {
 }, "Cloning a module preserves its builtins");
 
 test(() => {
-  let module = new WebAssembly.Module(lengthModuleBytes("wasm:js/String"), {
-    builtins: ["js/String"]
+  let module = new WebAssembly.Module(lengthModuleBytes("wasm:js/string"), {
+    builtins: ["js/string"]
   });
   let clone = structuredClone(module);
 
   assert_equals(WebAssembly.Module.imports(clone).length, 0);
   let instance = new WebAssembly.Instance(clone, {});
   assert_equals(instance.exports.length("abc"), 3);
-}, "Cloning a module preserves its js/String builtins");
+}, "Cloning a module preserves its js/string builtins");
 
 test(() => {
   let builder = new WasmModuleBuilder();

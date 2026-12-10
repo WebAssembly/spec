@@ -33,7 +33,7 @@ test(() => {
 
   // Import the modern builtin function
   builder.addImport(
-    "wasm:js/String",
+    "wasm:js/string",
     "test",
     {params: [kWasmExternRef], results: [kWasmI32]});
 
@@ -45,7 +45,7 @@ test(() => {
 
   let buffer = builder.toBuffer();
   let module = new WebAssembly.Module(buffer, {
-    builtins: ["js/String"],
+    builtins: ["js/string"],
     importedStringConstants: "constants"
   });
   let imports = WebAssembly.Module.imports(module);

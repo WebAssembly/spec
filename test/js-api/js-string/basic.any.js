@@ -96,7 +96,7 @@ setup(() => {
   // Add an import for each builtin
   for (let builtin of builtins) {
     builtin.importFuncIndex = builder.addImport(
-      "wasm:js/String",
+      "wasm:js/string",
       builtin.name,
       builtin.type);
     builtin.importFuncIndexLegacy = builder.addImport(
@@ -139,7 +139,7 @@ setup(() => {
 
   // Instantiate this module using the builtins from the host
   const builtinModule = new WebAssembly.Module(buffer, {
-    builtins: ["js-string", "js/String"]
+    builtins: ["js-string", "js/string"]
   });
   const builtinInstance = new WebAssembly.Instance(builtinModule, {});
   builtinExports = builtinInstance.exports;
@@ -148,7 +148,7 @@ setup(() => {
   const polyfillModule = new WebAssembly.Module(buffer);
   const polyfillInstance = new WebAssembly.Instance(polyfillModule, {
     "wasm:js-string": polyfillImports,
-    "wasm:js/String": polyfillImports
+    "wasm:js/string": polyfillImports
   });
   polyfillExports = polyfillInstance.exports;
 });
