@@ -1,5 +1,6 @@
 ;; v128 values as block, branch and function results next to operands of
-;; other types, as block parameters, and as operands of a typed select
+;; other types, as block parameters, as operands of a typed select, and as
+;; operands that stay on the stack across a block with a branch out of it
 
 (module
   (global $i32 (mut i32) (i32.const 0))
@@ -260,6 +261,54 @@
     )
     (local.get 0)
   )
+
+  ;; Operands that stay on the stack across a block with a branch out of an
+  ;; enclosing block
+
+  (func (export "held-over-br-out") (param i32 v128 v128) (result v128)
+    (block $out (result v128)
+      (i32x4.add (local.get 1) (local.get 2))
+      (i32x4.sub (local.get 1) (local.get 2))
+      (block $in
+        (br_if $in (local.get 0))
+        (local.get 1)
+        (br $out)
+      )
+      (i32x4.mul (local.get 1) (local.get 2))
+      (i32x4.sub)
+      (i32x4.sub)
+    )
+  )
+  (func (export "held-over-br-out-i64") (param i32 v128 i64) (result v128)
+    (block $out (result v128)
+      (v128.not (local.get 1))
+      (i64.add (local.get 2) (i64.const 1))
+      (block $in
+        (br_if $in (local.get 0))
+        (local.get 1)
+        (br $out)
+      )
+      (i64.mul (local.get 2) (i64.const 3))
+      (i64.sub)
+      (i64x2.replace_lane 1)
+    )
+  )
+  (func (export "held-over-br-out-nested") (param i32 v128 v128) (result v128)
+    (block $out (result v128)
+      (i32x4.add (local.get 1) (local.get 2))
+      (block $mid (result v128)
+        (i32x4.sub (local.get 1) (local.get 2))
+        (block $in
+          (br_if $in (local.get 0))
+          (local.get 2)
+          (br $out)
+        )
+        (i32x4.mul (local.get 1) (local.get 2))
+        (i32x4.sub)
+      )
+      (i32x4.sub)
+    )
+  )
 )
 
 (assert_return (invoke "result-after-i32")
@@ -449,3 +498,40 @@
     (v128.const i32x4 0x10111213 0x14151617 0x18191a1b 0x1c1d1e1f))
   (v128.const i32x4 0x00010203 0x04050607 0x08090a0b 0x0c0d0e0f)
   (v128.const i32x4 0x10111213 0x14151617 0x18191a1b 0x1c1d1e1f))
+
+(assert_return
+  (invoke "held-over-br-out"
+    (i32.const 1)
+    (v128.const i32x4 10 20 30 40)
+    (v128.const i32x4 1 2 3 4))
+  (v128.const i32x4 12 44 96 168))
+(assert_return
+  (invoke "held-over-br-out"
+    (i32.const 0)
+    (v128.const i32x4 10 20 30 40)
+    (v128.const i32x4 1 2 3 4))
+  (v128.const i32x4 10 20 30 40))
+(assert_return
+  (invoke "held-over-br-out-i64"
+    (i32.const 1)
+    (v128.const i64x2 5 6)
+    (i64.const 7))
+  (v128.const i64x2 -6 -13))
+(assert_return
+  (invoke "held-over-br-out-i64"
+    (i32.const 0)
+    (v128.const i64x2 5 6)
+    (i64.const 7))
+  (v128.const i64x2 5 6))
+(assert_return
+  (invoke "held-over-br-out-nested"
+    (i32.const 1)
+    (v128.const i32x4 10 20 30 40)
+    (v128.const i32x4 1 2 3 4))
+  (v128.const i32x4 12 44 96 168))
+(assert_return
+  (invoke "held-over-br-out-nested"
+    (i32.const 0)
+    (v128.const i32x4 10 20 30 40)
+    (v128.const i32x4 1 2 3 4))
+  (v128.const i32x4 1 2 3 4))
