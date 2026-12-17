@@ -126,3 +126,26 @@ test(() => {
 test(() => {
   assert_throws_js(WebAssembly.CompileError, () => new WebAssembly.Module(invalidModuleGrowableSharedBuffer));
 }, "Invalid module in growable SharedArrayBuffer");
+
+test(() => {
+  const module = new WebAssembly.Module(emptyModuleSharedBuffer.buffer);
+  assert_true(module instanceof WebAssembly.Module);
+}, "SharedArrayBuffer");
+
+test(() => {
+  assert_throws_js(WebAssembly.CompileError, () => new WebAssembly.Module(invalidModuleSharedBuffer.buffer));
+}, "Invalid module in SharedArrayBuffer (not a view)");
+
+test(() => {
+  const module = new WebAssembly.Module(new DataView(emptyModuleBinary.buffer, emptyModuleBinary.byteOffset, emptyModuleBinary.byteLength));
+  assert_true(module instanceof WebAssembly.Module);
+}, "DataView");
+
+test(() => {
+  assert_throws_js(WebAssembly.CompileError, () => new WebAssembly.Module(new DataView(invalidModuleBinary.buffer, invalidModuleBinary.byteOffset, invalidModuleBinary.byteLength)));
+}, "Invalid module in DataView");
+
+test(() => {
+  const module = new WebAssembly.Module(new DataView(emptyModuleSharedBuffer.buffer));
+  assert_true(module instanceof WebAssembly.Module);
+}, "SharedArrayBuffer-backed DataView");
