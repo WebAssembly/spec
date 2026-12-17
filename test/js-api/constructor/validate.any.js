@@ -154,3 +154,23 @@ test(() => {
 test(() => {
   assert_false(WebAssembly.validate(invalidModuleGrowableSharedBuffer));
 }, "Invalid module in growable SharedArrayBuffer");
+
+test(() => {
+  assert_true(WebAssembly.validate(emptyModuleSharedBuffer.buffer));
+}, "SharedArrayBuffer");
+
+test(() => {
+  assert_false(WebAssembly.validate(invalidModuleSharedBuffer.buffer));
+}, "Invalid module in SharedArrayBuffer (not a view)");
+
+test(() => {
+  assert_true(WebAssembly.validate(new DataView(emptyModuleBinary.buffer, emptyModuleBinary.byteOffset, emptyModuleBinary.byteLength)));
+}, "DataView");
+
+test(() => {
+  assert_false(WebAssembly.validate(new DataView(invalidModuleBinary.buffer, invalidModuleBinary.byteOffset, invalidModuleBinary.byteLength)));
+}, "Invalid module in DataView");
+
+test(() => {
+  assert_true(WebAssembly.validate(new DataView(emptyModuleSharedBuffer.buffer)));
+}, "SharedArrayBuffer-backed DataView");

@@ -206,3 +206,23 @@ promise_test(() => {
 promise_test(t => {
   return promise_rejects_js(t, WebAssembly.CompileError, WebAssembly.instantiate(invalidModuleGrowableSharedBuffer));
 }, "Invalid module in growable SharedArrayBuffer");
+
+promise_test(() => {
+  return WebAssembly.instantiate(emptyModuleSharedBuffer.buffer).then(assert_WebAssemblyInstantiatedSource);
+}, "SharedArrayBuffer");
+
+promise_test(t => {
+  return promise_rejects_js(t, WebAssembly.CompileError, WebAssembly.instantiate(invalidModuleSharedBuffer.buffer));
+}, "Invalid module in SharedArrayBuffer (not a view)");
+
+promise_test(() => {
+  return WebAssembly.instantiate(new DataView(emptyModuleBinary.buffer, emptyModuleBinary.byteOffset, emptyModuleBinary.byteLength)).then(assert_WebAssemblyInstantiatedSource);
+}, "DataView");
+
+promise_test(t => {
+  return promise_rejects_js(t, WebAssembly.CompileError, WebAssembly.instantiate(new DataView(invalidModuleBinary.buffer, invalidModuleBinary.byteOffset, invalidModuleBinary.byteLength)));
+}, "Invalid module in DataView");
+
+promise_test(() => {
+  return WebAssembly.instantiate(new DataView(emptyModuleSharedBuffer.buffer)).then(assert_WebAssemblyInstantiatedSource);
+}, "SharedArrayBuffer-backed DataView");
