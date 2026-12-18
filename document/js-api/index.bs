@@ -94,6 +94,7 @@ urlPrefix: https://tc39.es/ecma262/; spec: ECMASCRIPT
         text: String.prototype.concat; url: sec-string.prototype.concat
         text: String.prototype.substring; url: sec-string.prototype.substring
         text: Array; url: sec-array-exotic-objects
+        text: module specifier; url: prod-ModuleSpecifier
         text: BigInt; url: sec-ecmascript-language-types-bigint-type
 urlPrefix: https://webassembly.github.io/spec/core/; spec: WebAssembly; type: dfn
     text: embedding interface; url: appendix/embedding.html
@@ -1934,6 +1935,41 @@ To <dfn>validate an import for builtins</dfn> with |import|, enabled builtins |b
 
 </div>
 
+<h3 id="builtins-conventions">Builtin Conventions</h3>
+
+<p><em>This section is non-normative.</em></p>
+
+This section describes the design guidelines for JS builtins, along with some rationale.
+
+<h4 id="builtins-conventions-motivation">Motivation</h4>
+
+A builtin can be motivated by one of the following purposes:
+
+1. Exposing a performance-sensitive JS operation, where knowing the operation at compile time allows an engine to optimize the call. Such builtins should not invent new semantics, and should be thinly defined in terms of the JS operation they adapt.
+1. Exposing a JS operator that cannot be imported as a function without a wrapper. For example, the <a href="#js-string-cast">cast</a> and <a href="#js-string-test">test</a> builtins wrap `typeof`.
+1. Converting data efficiently between JS and WebAssembly representations. Such builtins may introduce new APIs, such as <a href="#js-string-fromCharCodeArray">fromCharCodeArray</a> and <a href="#js-string-intoCharCodeArray">intoCharCodeArray</a>, but should still be defined in terms of JS and WebAssembly semantics.
+
+<h4 id="builtins-conventions-polyfill">Polyfillability</h4>
+
+Every builtin should be implementable as an imported JS function. Builtins are an optimization and don't give new capabilities.
+
+<h4 id="builtins-conventions-set-names">Builtin set names</h4>
+
+Builtin set [=builtin-set/qualified names=] have the form `wasm:js/set-name`, where `set-name` is kebab-case. Builtin sets are named after the JS builtins they adapt. For example, `wasm:js/string` adapts [=String=].
+
+[=builtin-set/Qualified names=] are [=valid URL strings|valid URLs=] using the <a href="https://www.iana.org/assignments/uri-schemes/prov/wasm">`wasm` scheme</a>. Being a URL gives useful structure and namespacing.
+
+[=builtin-set/Qualified names=] are a subset of URLs that are already normalized, and so [=URL parser|parsing=] and [=URL serializer|serializing=] them is the identity. Using lowercase throughout is consistent with the URL scheme (which is lowercase after normalization), and avoids potential confusion with tools that compare names case-insensitively.
+
+The JS-API only does string equality and does not do [[URL#url-equivalence|URL normalization]]. This is equivalent to requiring that importing a builtin set uses an already normalized URL.
+
+[=builtin-set/Qualified names=] are also valid ES [=module specifiers=], which allows [[HTML#import-maps|import maps]] to redirect a builtin set to a polyfill.
+
+Builtin sets are placed under the `js/` path so that other embeddings can define builtins without conflict.
+
+<h4 id="builtins-conventions-builtin-names">Builtin names</h4>
+
+Builtins are named after the JS method they adapt, such as `charCodeAt`. As a result, builtin names follow JS identifier syntax.
 
 <h3 id="builtins-js-string">String Builtins</h3>
 
