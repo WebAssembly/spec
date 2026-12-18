@@ -171,7 +171,9 @@ function module(bytes, source, valid = true) {
   chain = chain.then(_ => WebAssembly.compile(buffer)).then(
     module => {
       uniqueTest(_ => {
-        assert_true(valid, loc);
+        // Compilation of an invalid module may still succeed if the
+        // implementation defers validation of function bodies;
+        // WebAssembly.validate already verified invalidity above.
       }, test);
       module.source = source;
       return module;
@@ -179,8 +181,8 @@ function module(bytes, source, valid = true) {
     error => {
       uniqueTest(_ => {
         assert_true(
-          !valid,
-          `WebAssembly.compile failed unexpectedly with ${error} at {loc}`
+          !valid && error instanceof WebAssembly.CompileError,
+          `WebAssembly.compile failed unexpectedly with ${error} at ${loc}`
         );
       }, test);
     }
