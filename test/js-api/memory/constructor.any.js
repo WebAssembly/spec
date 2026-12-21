@@ -124,12 +124,15 @@ test(() => {
     },
   });
 
+  // The dictionary members are read in lexicographic order. AddressValue is
+  // "any", so the constructor converts initial and maximum only after the
+  // whole dictionary has been read.
   assert_array_equals(order, [
     "address",
     "address toString",
     "initial",
-    "initial valueOf",
     "maximum",
+    "initial valueOf",
     "maximum valueOf",
   ]);
 }, "Order of evaluation for descriptor");
