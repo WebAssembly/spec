@@ -2,10 +2,6 @@
 // META: script=/wasm/jsapi/wasm-module-builder.js
 // META: script=assertions.js
 
-function nulls(n) {
-  return Array(n).fill(null);
-}
-
 test(() => {
   const argument = { "element": "anyfunc", "initial": 5 };
   const table = new WebAssembly.Table(argument);
