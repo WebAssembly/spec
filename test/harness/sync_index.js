@@ -162,6 +162,8 @@ function module(bytes, source, valid = true) {
     }
 
     if (validated !== valid) {
+        if (!valid)
+            throw new Error(`WebAssembly.validate was expected to fail, but didn't`);
         // Try to get a more precise error message from the WebAssembly.CompileError.
         try {
             new WebAssembly.Module(buffer);
@@ -171,7 +173,7 @@ function module(bytes, source, valid = true) {
             else
                 throw new Error(`WebAssembly.validate throws ${typeof e}: ${e}${e.stack}`);
         }
-        throw new Error(`WebAssembly.validate was expected to fail, but didn't`);
+        throw new Error(`WebAssembly.validate failed unexpectedly`);
     }
 
     let module;
@@ -195,7 +197,9 @@ function assert_invalid(bytes, source) {
     uniqueTest(() => {
         try {
             module(bytes, source, /* valid */ false);
-            throw new Error('did not fail');
+            // Compilation may still succeed if the implementation defers
+            // validation of function bodies; WebAssembly.validate already
+            // verified that the module is invalid.
         } catch(e) {
             assert_true(e instanceof WebAssembly.CompileError, "expected invalid failure:");
         }

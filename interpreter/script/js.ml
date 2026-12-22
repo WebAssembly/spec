@@ -95,8 +95,10 @@ function run(action) {
 function assert_malformed(bytes, loc) {
   try { module(bytes, loc, false) } catch (e) {
     if (e instanceof WebAssembly.CompileError) return;
+    throw new Error("Wasm decoding failure expected");
   }
-  throw new Error("Wasm decoding failure expected");
+  // Compilation may succeed with deferred function validation;
+  // WebAssembly.validate already verified that the module is malformed.
 }
 
 function assert_malformed_custom(bytes) {
@@ -106,8 +108,10 @@ function assert_malformed_custom(bytes) {
 function assert_invalid(bytes, loc) {
   try { module(bytes, loc, false) } catch (e) {
     if (e instanceof WebAssembly.CompileError) return;
+    throw new Error("Wasm validation failure expected");
   }
-  throw new Error("Wasm validation failure expected");
+  // Compilation may succeed with deferred function validation;
+  // WebAssembly.validate already verified that the module is invalid.
 }
 
 function assert_invalid_custom(bytes) {
