@@ -367,6 +367,10 @@ let rec infer_else instrs =
         when eq_cond c1 (neg c2) ->
         let at = over_region [ at1; at2 ] in
         ifI (c1, then_body1 @ then_body2, else_body1 @ else_body2) ~at:at :: rest
+      | { it = IfI (c1, body1, []); at = at1; _ }, ({ it = IfI (c2, _, _); _ } as i2) :: rest
+        when diff_case c1 c2 ->
+        let at = over_region [ at1; i2.at ] in
+        ifI (c1, body1, [ i2 ]) ~at :: rest
       | { it = IfI (c1, body1, []); at = at1; _ }, { it = IfI (c3 ,[{it = IfI (c2, body2, []); at = at2; _ }], []); _} :: rest
         when eq_cond c1 (neg c2) ->
         let at = over_region [ at1; at2 ] in
@@ -388,6 +392,7 @@ let swap_if instr =
   | IfI (c, [], il) -> ifI (neg c, il, []) ~at:at
   | IfI (_, _, il2) when (match il2 with | [{it = IfI _; _}] -> true | _ -> false) -> instr
   | IfI ({it = BinE (`EqOp, _, {it = NumE _; _}); _}, _, _) -> instr
+  | IfI (_, _, [{ it = ThrowI _; _ }]) -> instr (* keep the uncaught-exception fallthrough as the final else *)
   | IfI (c, il1, il2) when count_instrs il1 > count_instrs il2 -> ifI (neg c, il2, il1) ~at:at
   | _ -> instr
 
