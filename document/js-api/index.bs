@@ -761,7 +761,7 @@ interface Module {
         1. Let |name| be the <code>name</code> of |customSection|, [=UTF-8 decode without BOM or fail|decoded as UTF-8=].
         1. Assert: |name| is not failure (|moduleObject|.\[[Module]] is [=valid=]).
         1. If |name| equals |sectionName| as string values,
-            1. [=list/Append=] a new {{ArrayBuffer}} containing a copy of the bytes in |bytes| for the range matched by this [=customsec=] production to |customSections|.
+            1. [=list/Append=] a new {{ArrayBuffer}} containing a copy of the uninterpreted bytes following the <code>name</code> in |customSection| to |customSections|.
     1. Return |customSections|.
 </div>
 
