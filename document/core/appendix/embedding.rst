@@ -211,7 +211,7 @@ Modules
    ~ \\
    \begin{array}{lclll}
    \F{module\_imports}(m) &=& (\X{nm}_1, \X{nm}_2, \externtype)^\ast \\
-     && \qquad (\iff (\IMPORT~\X{nm}_1~\X{nm}_2~\X{xt}^\ast)^\ast \in m \wedge {} \vdashmodule m : \externtype^\ast \rightarrow {\externtype'}^\ast) \\
+     && \qquad (\iff (\IMPORT~\X{nm}_1~\X{nm}_2~\X{xt})^\ast \in m \wedge {} \vdashmodule m : \externtype^\ast \rightarrow {\externtype'}^\ast) \\
    \end{array}
 
 
@@ -240,8 +240,8 @@ Modules
 .. math::
    ~ \\
    \begin{array}{lclll}
-   \F{module\_exports}(m) &=& (\\X{nm}, \externtype')^\ast \\
-     && \qquad (\iff (\EXPORT~\X{nm}~\X{xt}^\ast)^\ast \in m \wedge {} \vdashmodule m : \externtype^\ast \rightarrow {\externtype'}^\ast) \\
+   \F{module\_exports}(m) &=& (\X{nm}, \externtype')^\ast \\
+     && \qquad (\iff (\EXPORT~\X{nm}~\externidx)^\ast \in m \wedge {} \vdashmodule m : \externtype^\ast \rightarrow {\externtype'}^\ast) \\
    \end{array}
 
 
