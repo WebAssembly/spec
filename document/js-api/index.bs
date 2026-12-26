@@ -896,7 +896,7 @@ which can be simultaneously referenced by multiple {{Instance}} objects. Each
     To <dfn>refresh the Memory buffer</dfn> of |memaddr|, perform the following steps:
 
     1. Let |map| be the [=surrounding agent=]'s associated [=Memory object cache=].
-    1. Assert: |map|[|memaddr|] [=map/exists=].
+    1. If |map|[|memaddr|] doesn't [=map/exist=], return.
     1. Let |memory| be |map|[|memaddr|].
     1. Let |buffer| be |memory|.\[[BufferObject]].
     1. If [=IsFixedLengthArrayBuffer=](|buffer|) is true,
