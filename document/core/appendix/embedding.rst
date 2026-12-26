@@ -771,12 +771,12 @@ Values
    In such cases, this function may return a less precise supertype.
 
 
-:math:`\F{val\_default}(\valtype) : \val`
-...............................................
+:math:`\F{val\_default}(\valtype) : \val ~|~ \error`
+....................................................
 
 1. If :math:`\default_{valtype}` is not defined, then return :math:`\ERROR`.
 
-1. Else, return the :ref:`value <syntax-val>` :math:`\default_{valtype}`.
+2. Else, return the :ref:`value <syntax-val>` :math:`\default_{valtype}`.
 
 .. math::
    \begin{array}{lclll}
@@ -803,8 +803,8 @@ Matching
 
 .. math::
    \begin{array}{lclll}
-   \F{match\_reftype}(t_1, t_2) &=& \TRUE && (\iff {} \vdashvaltypematch t_1 \subvaltypematch t_2) \\
-   \F{match\_reftype}(t_1, t_2) &=& \FALSE && (\otherwise) \\
+   \F{match\_valtype}(t_1, t_2) &=& \TRUE && (\iff {} \vdashvaltypematch t_1 \subvaltypematch t_2) \\
+   \F{match\_valtype}(t_1, t_2) &=& \FALSE && (\otherwise) \\
    \end{array}
 
 
