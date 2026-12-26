@@ -109,11 +109,11 @@ The <dfn method for="WebAssembly">instantiateStreaming(|source|, |importObject|,
 To <dfn>compile a potential WebAssembly response</dfn> with a promise of a {{Response}} |source| and {{WebAssemblyCompileOptions}} |options|, perform the following steps:
 
 Note: This algorithm accepts a {{Response}} object, or a
-    promise for one, and compiles and instantiates the resulting bytes of the response. This compilation
+    promise for one, and compiles the response bytes into a {{Module}}. This compilation
     can be performed in the background and in a streaming manner. If the {{Response}} is not
     [=CORS-same-origin=], does not represent an [=ok status=], or does not match the
-    `` `application/wasm` `` MIME type, the returned promise will be rejected with a {{TypeError}}; if
-    compilation or instantiation fails, the returned promise will be rejected with a
+    `` `application/wasm` `` MIME type, the returned promise will be rejected with a {{TypeError}}.
+    If compilation fails, the returned promise will be rejected with a
     {{CompileError}} or other relevant error type, depending on the cause of failure.
 
 
@@ -130,7 +130,7 @@ Note: This algorithm accepts a {{Response}} object, or a
 
             1. If |response| is not [=CORS-same-origin=], [=reject=] |returnValue| with a {{TypeError}} and abort these substeps.
             1. If |response|'s [=response/status=] is not an [=ok status=], [=reject=] |returnValue| with a {{TypeError}} and abort these substeps.
-            1. [=Consume body|Consume=] |response|'s body as an {{ArrayBuffer}}, and let |bodyPromise| be the result.
+            1. Let |bodyPromise| be the result of running the {{Body/arrayBuffer()}} method steps with |unwrappedSource| as [=this=].
 
                 Note: Although it is specified here that the response is consumed entirely before compilation proceeds, that is purely for ease of specification; implementations are likely to instead perform processing in a streaming fashion. The difference is unobservable, and thus the simpler model is specified. <!-- Using consume is a bit silly as it creates an ArrayBuffer but then we just want the underlying bytes. This is because of how streams is specced in terms of promises and JS objects whereas we want to operate more directly on the underlying concept. We can revisit this if things change in the Streams/Fetch specs. -->
 
