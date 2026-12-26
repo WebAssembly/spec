@@ -611,11 +611,11 @@ The verification of WebAssembly type requirements is deferred to the
   To <dfn>instantiate the core of a WebAssembly module</dfn> from a module |module| and imports |imports|, perform the following steps:
     1. Let |store| be the [=surrounding agent=]'s [=associated store=].
     1. Let (|store|, |result|) be [=module_instantiate=](|store|, |module|, |imports|).
+    1. Set the [=surrounding agent=]'s [=associated store=] to |store|.
     1. If |result| is [=error=], throw an appropriate exception type:
         * A {{LinkError}} exception for most cases which occur during linking.
         * If the error came when running the start function, throw a {{RuntimeError}} for most errors which occur from WebAssembly, or the error object propagated from inner ECMAScript code.
         * Another error type if appropriate, for example an out-of-memory exception, as documented in <a href="#errors">the WebAssembly error mapping</a>.
-    1. Set the [=surrounding agent=]'s [=associated store=] to |store|.
     1. Return |result|.
 </div>
 
