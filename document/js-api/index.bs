@@ -2238,9 +2238,9 @@ has no way to catch these conditions and thus an exception will necessarily
 propagate to the enclosing non-WebAssembly caller (whether it is a browser,
 JavaScript or another runtime system) where it is handled like a normal JavaScript exception.
 
-If WebAssembly calls JavaScript via import and the JavaScript throws an
-exception, the exception is propagated through the WebAssembly activation to the
-enclosing caller.
+If WebAssembly calls JavaScript via an import and the JavaScript throws an
+exception, the exception propagates to the enclosing caller unless it is
+caught in WebAssembly.
 
 Because JavaScript exceptions can be handled, and JavaScript can continue to
 call WebAssembly exports after a trap has been handled, traps do not, in
