@@ -6,7 +6,8 @@ syntax context hint(desc "context") =
   { TYPES functype*, FUNCS functype*, GLOBALS globaltype*,
     TABLES tabletype*, MEMS memtype*,
     ELEMS elemtype*, DATAS datatype*,
-    LOCALS valtype*, LABELS resulttype*, RETURN resulttype? }
+    LOCALS valtype*, LABELS resulttype*, RETURN resulttype?,
+    REFS funcidx* }
 
 var C : context
 
@@ -287,6 +288,7 @@ rule Instr_ok/ref.null:
 rule Instr_ok/ref.func:
   C |- REF.FUNC x : eps -> FUNCREF
   -- if C.FUNCS[x] = ft
+  -- if x <- C.REFS
 
 rule Instr_ok/ref.is_null:
   C |- REF.IS_NULL : rt -> I32
@@ -667,11 +669,18 @@ rule Externidx_ok/mem:
   -- if C.MEMS[x] = mt
 
 
+;; HACK for notation
+syntax nonfuncs = global* mem* table* elem* export*
+def $funcidx_nonfuncs(nonfuncs) : funcidx*  hint(show $funcidx(%)) hint(macro "freefuncidx")
+def $funcidx_nonfuncs(global* mem* table* elem* export*) =
+  $funcidx_module(MODULE eps eps eps global* table* mem* elem* eps eps export*)
+
+
 ;; Modules proper
 
 relation Module_ok: |- module : moduletype  hint(show "T-module")
 
-;; TODO: refs
+
 rule Module_ok:
   |- MODULE type* import* func* global* table* mem* elem* data^n start? export* : ixt* -> xt*
   -- (Type_ok: |- type : ft')*
@@ -688,14 +697,17 @@ rule Module_ok:
   -- (Start_ok: C |- start : OK)?
   -- (Export_ok: C |- export : nm xt)*
   ----
-  -- if |mt*| <= 1
+  -- var imt : memtype
+  -- if |imt* ++ mt*| <= 1
   -- if $disjoint_(name, nm*)
   ----
-  -- if C = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt* gt*, TABLES itt* tt*, MEMS imt* mt*, ELEMS rt*, DATAS OK^n}
+  -- if C = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt* gt*, TABLES itt* tt*, MEMS imt* mt*, ELEMS rt*, DATAS OK^n, REFS x*} 
   ----
-  -- if C' = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt*, TABLES itt* tt*, MEMS imt* mt*}
+  -- if C' = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt*, TABLES itt* tt*, MEMS imt* mt*, REFS x*}
+  -- if x* = $funcidx_nonfuncs(global* mem* table* elem* export*)
   ----
   -- if ift* = $funcsxt(ixt*)
   -- if igt* = $globalsxt(ixt*)
   -- if itt* = $tablesxt(ixt*)
   -- if imt* = $memsxt(ixt*)
+
