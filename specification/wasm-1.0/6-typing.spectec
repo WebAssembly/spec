@@ -446,8 +446,10 @@ rule Module_ok:
   -- (Start_ok: C |- start : OK)?
   -- (Export_ok: C |- export : nm xt)*
   ----
-  -- if |tt*| <= 1
-  -- if |mt*| <= 1
+  -- var itt : tabletype
+  -- if |itt* ++ tt*| <= 1
+  -- var imt : memtype
+  -- if |imt* ++ mt*| <= 1
   -- if $disjoint_(name, nm*)
   ----
   -- if C = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt* gt*, TABLES itt* tt*, MEMS imt* mt*}
