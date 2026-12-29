@@ -250,7 +250,7 @@ Function Names
 ..............
 
 A *function name annotation* must be placed on a :ref:`function <text-func>` definition or function :ref:`import <text-import>`,
-directly after the :math:`\text{func}` keyword, or if present, after the following function :ref:`identifier <text-id>` or.
+directly after the :math:`\text{func}` keyword, or if present, after the following function :ref:`identifier <text-id>`.
 
 .. math::
    \begin{array}{llclll}
