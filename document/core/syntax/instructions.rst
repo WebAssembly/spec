@@ -162,14 +162,14 @@ The ${:LOCAL.TEE} instruction is like ${:LOCAL.SET} but also returns its argumen
 Table Instructions
 ~~~~~~~~~~~~~~~~~~
 
-Instructions in this group are concerned with tables :ref:`table <syntax-table>`.
+Instructions in this group are concerned with :ref:`tables <syntax-table>`.
 
 $${syntax: {instr/table instr/elem}}
 
 The ${:TABLE.GET} and ${:TABLE.SET} instructions load or store an element in a table, respectively.
 
 The ${:TABLE.SIZE} instruction returns the current size of a table.
-The ${:TABLE.GROW} instruction grows table by a given delta and returns the previous size, or ${:$(-1)} if enough space cannot be allocated.
+The ${:TABLE.GROW} instruction grows a table by a given delta and returns the previous size, or ${:$(-1)} if enough space cannot be allocated.
 It also takes an initialization value for the newly allocated entries.
 
 The ${:TABLE.FILL} instruction sets all entries in a range to a given value.
