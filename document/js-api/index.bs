@@ -1929,7 +1929,7 @@ To <dfn>validate an import for builtins</dfn> with |import|, enabled builtins |b
 1. If |maybeBuiltin| is null, return true.
 1. Let |importExternType| be |import|[2].
 1. Let |builtinFuncType| be |maybeBuiltin|[1][1].
-1. Let |builtinExternType| be `func |builtinFuncType|`.
+1. Let |builtinExternType| be [=external-type/func=] |builtinFuncType|.
 1. Return [=match_externtype=](|builtinExternType|, |importExternType|).
 
 </div>
