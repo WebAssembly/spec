@@ -2274,7 +2274,7 @@ where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are inst
        \land~i_2^\ast = \lanes_{\K{i}N_1\K{x}M_1}(c_2) \\
        \land~{i'_1}^\ast = \narrow^{\sx}_{N_1, N_2}(i_1)^\ast \\
        \land~{i'_2}^\ast = \narrow^{\sx}_{N_1, N_2}(i_2)^\ast \\
-       \land~j^\ast = {i'_1}^\ast \oplus {i'_1}^\ast \\
+       \land~j^\ast = {i'_1}^\ast \oplus {i'_2}^\ast \\
        \end{array}
    \end{array}
 
