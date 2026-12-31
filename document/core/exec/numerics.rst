@@ -2144,7 +2144,7 @@ where:
 
 3. Let :math:`(j_1~j_2)^m` be :math:`j^{2m}`, decomposed into pairwise elements.
 
-4. For each :math:`i_{1k}` in :math:`i_1^m` and corresponding :math:`i_{2k}` in :math:`i_2^m`, let :math:`r_k` be :math:`\iadd_N(i_{1k}, i_{2k})`.
+4. For each :math:`j_{1k}` in :math:`j_1^m` and corresponding :math:`j_{2k}` in :math:`j_2^m`, let :math:`r_k` be :math:`\iadd_N(j_{1k}, j_{2k})`.
 
 5. Let :math:`r^m` be the concatenation of all :math:`r_k`.
 
@@ -2159,8 +2159,8 @@ where:
 
 .. _op-ivdot_sat:
 
-:math:`\ivdotsat_N(i_1^m, i_2^m)`
-.................................
+:math:`\ivdotsat_N(i_1^{2m}, i_2^{2m})`
+.......................................
 
 1. For each :math:`i_{1k}` in :math:`i_1^{2m}` and corresponding :math:`i_{2k}` in :math:`i_2^{2m}`, let :math:`j_k` be :math:`\imul_N(i_{1k}, i_{2k})`.
 
@@ -2168,7 +2168,7 @@ where:
 
 3. Let :math:`(j_1~j_2)^m` be :math:`j^{2m}`, decomposed into pairwise elements.
 
-4. For each :math:`i_{1k}` in :math:`i_1^m` and corresponding :math:`i_{2k}` in :math:`i_2^m`, let :math:`r_k` be :math:`\iaddsats_N(i_{1k}, i_{2k})`.
+4. For each :math:`j_{1k}` in :math:`j_1^m` and corresponding :math:`j_{2k}` in :math:`j_2^m`, let :math:`r_k` be :math:`\iaddsats_N(j_{1k}, j_{2k})`.
 
 5. Let :math:`r^m` be the concatenation of all :math:`r_k`.
 
