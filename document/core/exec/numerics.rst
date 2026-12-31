@@ -1927,7 +1927,7 @@ Conversions
 
 .. math::
    \begin{array}{lll@{\qquad}l}
-   \promote_{M,N}(\pm \NAN(n)) &=& \nans_N\{\} & (\iff n = \canon_N) \\
+   \promote_{M,N}(\pm \NAN(n)) &=& \nans_N\{\} & (\iff n = \canon_M) \\
    \promote_{M,N}(\pm \NAN(n)) &=& \nans_N\{+ \NAN(1)\} & (\otherwise) \\
    \promote_{M,N}(z) &=& z \\
    \end{array}
@@ -1950,7 +1950,7 @@ Conversions
 
 .. math::
    \begin{array}{lll@{\qquad}l}
-   \demote_{M,N}(\pm \NAN(n)) &=& \nans_N\{\} & (\iff n = \canon_N) \\
+   \demote_{M,N}(\pm \NAN(n)) &=& \nans_N\{\} & (\iff n = \canon_M) \\
    \demote_{M,N}(\pm \NAN(n)) &=& \nans_N\{+ \NAN(1)\} & (\otherwise) \\
    \demote_{M,N}(\pm \infty) &=& \pm \infty \\
    \demote_{M,N}(\pm 0) &=& \pm 0 \\
