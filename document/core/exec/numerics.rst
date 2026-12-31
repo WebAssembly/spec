@@ -2394,7 +2394,7 @@ The implementation-specific behaviour of this operation is determined by the glo
 
 * If :math:`z_2` is a NaN, then return :math:`\relaxed(R_{\F{fmin}})[ \fmin_N(z_1, z_2), z_1, \NAN(n), z_1 ]`.
 
-* If both :math:`z_1` and :math:`z_2` are zeroes of opposite sign, then return :math:`\relaxed(R_{\F{fmin}})[ \fmin_N(z_1, z_2)`, \pm 0, \mp 0, -0 ]`.
+* If both :math:`z_1` and :math:`z_2` are zeroes of opposite sign, then return :math:`\relaxed(R_{\F{fmin}})[ \fmin_N(z_1, z_2), \pm 0, \mp 0, -0 ]`.
 
 * Return :math:`\fmin_N(z_1, z_2)`.
 
@@ -2423,7 +2423,7 @@ The implementation-specific behaviour of this operation is determined by the glo
 
 * If :math:`z_2` is a NaN, then return :math:`\relaxed(R_{\F{fmax}})[ \fmax_N(z_1, z_2), z_1, \NAN(n), z_1 ]`.
 
-* If both :math:`z_1` and :math:`z_2` are zeroes of opposite sign, then return :math:`\relaxed(R_{\F{fmax}})[ \fmax_N(z_1, z_2)`, \pm 0, \mp 0, +0 ]`.
+* If both :math:`z_1` and :math:`z_2` are zeroes of opposite sign, then return :math:`\relaxed(R_{\F{fmax}})[ \fmax_N(z_1, z_2), \pm 0, \mp 0, +0 ]`.
 
 * Return :math:`\fmax_N(z_1, z_2)`.
 
@@ -2448,14 +2448,14 @@ The implementation-specific behaviour of this operation is determined by the glo
 
 The implementation-specific behaviour of this operation is determined by the global parameter :math:`R_{\F{iq15mulr}} \in \{0, 1\}`.
 
-* If both :math:`i_1` and :math:`i_2` equal :math:`(\signed^{-1}_N(-2^{N-1})`, then return :math:`\relaxed(R_{\F{iq15mulr}})[ 2^{N-1}-1, \signed^{-1}_N(-2^{N-1}) ]`.
+* If both :math:`i_1` and :math:`i_2` equal :math:`\signed^{-1}_N(-2^{N-1})`, then return :math:`\relaxed(R_{\F{iq15mulr}})[ 2^{N-1}-1, \signed^{-1}_N(-2^{N-1}) ]`.
 
-* Return :math:`\iq15mulrsats(i_1, i_2)`
+* Return :math:`\iq15mulrsats_N(i_1, i_2)`.
 
 .. math::
    \begin{array}{@{}lcll}
    \irelaxedq15mulrs_N(\signed^{-1}_N(-2^{N-1}), \signed^{-1}_N(-2^{N-1})) &=& \relaxed(R_{\F{iq15mulr}})[ 2^{N-1}-1, \signed^{-1}_N(-2^{N-1}) ] & \\
-   \irelaxedq15mulrs_N(i_1, i_2) &=& \iq15mulrsats(i_1, i_2)
+   \irelaxedq15mulrs_N(i_1, i_2) &=& \iq15mulrsats_N(i_1, i_2)
    \end{array}
 
 .. note::
