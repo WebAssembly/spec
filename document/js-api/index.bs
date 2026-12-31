@@ -1588,7 +1588,7 @@ Most JavaScript operations on an [=Exported GC Object=] will throw an exception 
 
 Note: These operations may be refined in the future to allow richer interactions in JavaScript with WebAssembly structs and arrays.
 
-An [=Exported GC Object=] contains an \[[ObjectAddress]] internal slot, which holds a [=object address=] relative to the [=surrounding agent=]'s [=associated store=],
+An [=Exported GC Object=] contains an \[[ObjectAddress]] internal slot, which holds an [=object address=] relative to the [=surrounding agent=]'s [=associated store=],
 and an \[[ObjectKind]] internal slot, which holds the string value "struct" or "array".
 
 The internal methods of an [=Exported GC Object=] use the following implementations.
