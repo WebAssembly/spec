@@ -2196,7 +2196,7 @@ The previous operators are lifted to operators on arguments of vector type by wr
        \iff i^\ast = \lanes_{\K{i}N_1\K{x}M_1}(c) \\
        \land~{i'}^\ast = \extend^{\sx}_{N_1, N_2}(i)^\ast \\
        \land~j^\ast = \ivaddpairwise_{N_2}({i'}^\ast) \\
-       \end{array}
+       \end{array})
    \end{array}
    
 
@@ -2215,7 +2215,7 @@ The previous operators are lifted to operators on arguments of vector type by wr
        \land~{i'_1}^\ast = \extend^{\sx_1}_{N_1, N_2}(i_1)^\ast \\
        \land~{i'_2}^\ast = \extend^{\sx_2}_{N_1, N_2}(i_2)^\ast \\
        \land~j^\ast = f_{N_2}({i'_1}^\ast, {i'_2}^\ast) \\
-       \end{array}
+       \end{array})
    \end{array}
 
 where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are instantiated as follows, depending on the operator:
@@ -2253,7 +2253,7 @@ where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are inst
        \land~{j'}^\ast = \extend^{\S}_{N, N_2}(j)^\ast \\
        \land~c' = \lanes^{-1}_{\K{i}N_2\K{x}M_2}(\ivaddpairwise_{N_2}({j'}^\ast)) \\
        \land~c \in \VADD_{\K{i}N_2\K{x}M_2}(c', c_3) \\
-       \end{array}
+       \end{array})
    \end{array}
 
 .. note::
@@ -2275,7 +2275,7 @@ where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are inst
        \land~{i'_1}^\ast = \narrow^{\sx}_{N_1, N_2}(i_1)^\ast \\
        \land~{i'_2}^\ast = \narrow^{\sx}_{N_1, N_2}(i_2)^\ast \\
        \land~j^\ast = {i'_1}^\ast \oplus {i'_1}^\ast \\
-       \end{array}
+       \end{array})
    \end{array}
 
 
@@ -2293,7 +2293,7 @@ where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are inst
        \land~c^\ast = \lanes_{t_1\K{x}M_1}(i)[h \slice k] \\
        \land~{{c'}^\ast}^\ast = \Large\times (\vcvtop_{|t_1|, |t_2|}(c)^\ast \oplus (0)^n) \\
        \land~j \in \lanes^{-1}_{t_2\K{x}M_2}({c'}^\ast)^\ast \\
-       \end{array}
+       \end{array})
    \end{array}
 
 where :math:`h`, :math:`k`, :math:`n`, and :math:`\X{condition}` are instantiated as follows, depending on the operator:
