@@ -927,11 +927,11 @@ The integer result of predicates -- i.e., :ref:`tests <syntax-testop>` and :ref:
 :math:`\iq15mulrsats_N(i_1, i_2)`
 .................................
 
-* Return the whose signed interpretation is the result of :math:`\sats_N(\ishrs_N(i_1 \cdot i_2 + 2^{14}, 15))`.
+* Return the value whose signed interpretation is the result of :math:`\sats_N(\lfloor (\signed_N(i_1) \cdot \signed_N(i_2) + 2^{14}) / 2^{15} \rfloor)`.
 
 .. math::
    \begin{array}{lll@{\qquad}l}
-   \iq15mulrsats_N(i_1, i_2) &=& \signed_N^{-1}(\sats_N(\ishrs_N(i_1 \cdot i_2 + 2^{14}, 15)))
+   \iq15mulrsats_N(i_1, i_2) &=& \signed_N^{-1}(\sats_N(\lfloor (\signed_N(i_1) \cdot \signed_N(i_2) + 2^{14}) / 2^{15} \rfloor))
    \end{array}
 
 
