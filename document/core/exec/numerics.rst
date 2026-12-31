@@ -2081,7 +2081,7 @@ where:
 :math:`\ivshuffle(j^n, i_1^n, i_2^n)`
 .....................................
 
-1. Let :math:`i^\ast` ne the concatenation of :math:`i_1^n` and :math:`i_2^n`.
+1. Let :math:`i^\ast` be the concatenation of :math:`i_1^n` and :math:`i_2^n`.
 
 2. For each :math:`j_k` in :math:`j^n`, let :math:`r_k` be :math:`i^\ast[j_k]`.
 
@@ -2231,7 +2231,7 @@ where :math:`f`, :math:`\sx_1`, :math:`\sx_2`, :math:`h`, and :math:`k` are inst
    \end{array}
 
 .. note::
-   Relaxed operations and the paramater :math:`R_{\F{idot}}` are introduced :ref:`below <relaxed-ops>`.
+   Relaxed operations and the parameter :math:`R_{\F{idot}}` are introduced :ref:`below <relaxed-ops>`.
 
 
 .. _op-vextternop:
@@ -2342,7 +2342,7 @@ where :math:`R` is a global parameter selecting one of the allowed outcomes:
    that is fixed to one particular choice by an implementation.
    The fixed operation itself can still be non-deterministic or partial.
 
-   Implementations are expexted to either choose the behaviour that is the most efficient on the underlying hardware,
+   Implementations are expected to either choose the behaviour that is the most efficient on the underlying hardware,
    or the behaviour of the deterministic profile.
 
 
@@ -2564,7 +2564,7 @@ and of :math:`\VRELAXEDDOTADD` specified :ref:`above <op-vextternop>`, which add
    \end{array}
 
 .. note::
-   Relaxed dot product is implementation-dependent when the second operand is negative in a signed intepretation.
+   Relaxed dot product is implementation-dependent when the second operand is negative in a signed interpretation.
    In the :ref:`deterministic profile <profile-deterministic>`,
    it behaves like signed dot product.
 
