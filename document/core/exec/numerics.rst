@@ -1285,6 +1285,8 @@ It computes :math:`(z_1 \cdot z_2) + z_3` as if with unbounded range and precisi
    & \fma_N(z_1, z_2, \pm \NAN(n)) &=& \nans_N\{\pm \NAN(n), z_1, z_2\} \\
    & \fma_N(\pm \infty, \pm 0, z_3) &=& \nans_N\{\} \\
    & \fma_N(\pm \infty, \mp 0, z_3) &=& \nans_N\{\} \\
+   & \fma_N(\pm 0, \pm \infty, z_3) &=& \nans_N\{\} \\
+   & \fma_N(\pm 0, \mp \infty, z_3) &=& \nans_N\{\} \\
    & \fma_N(\pm \infty, \pm \infty, - \infty) &=& \nans_N\{\} \\
    & \fma_N(\pm \infty, \mp \infty, + \infty) &=& \nans_N\{\} \\
    & \fma_N(\pm q_1, \pm \infty, - \infty) &=& \nans_N\{\} \\
