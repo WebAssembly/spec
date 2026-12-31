@@ -58,7 +58,7 @@ An implementation may impose restrictions on the following dimensions of a modul
 * the number of instructions in a :ref:`constant <valid-constant>` :ref:`expression <syntax-expr>`
 * the number of instructions between a :ref:`branch instruction <syntax-br>` and its target
 * the nesting depth of blocks between a :ref:`branch instruction <syntax-br>` and its target
-* the length of the array in a |ARRAYNEWFIXED| instruction
+* the length of the array in an |ARRAYNEWFIXED| instruction
 * the length of an :ref:`element segment <syntax-elem>`
 * the length of a :ref:`data segment <syntax-data>`
 * the length of a :ref:`name <syntax-name>`
