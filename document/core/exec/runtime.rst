@@ -39,7 +39,7 @@ They either are *scalar references*, containing a 31-bit :ref:`integer <syntax-i
 *function references*, pointing to a specific :ref:`function address <syntax-funcaddr>`,
 *exception references*, pointing to a specific :ref:`exception address <syntax-exnaddr>`,
 or *host references* pointing to an uninterpreted form of :ref:`host address <syntax-hostaddr>` defined by the :ref:`embedder <embedder>`.
-Any of the aformentioned references can furthermore be wrapped up as an *external reference*.
+Any of the aforementioned references can furthermore be wrapped up as an *external reference*.
 
 $${syntax: val num vec ref}
 

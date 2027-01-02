@@ -2322,7 +2322,7 @@ while :math:`\Large\times \{x^\ast\}^N` transforms a sequence of :math:`N` sets 
 Relaxed Operations
 ~~~~~~~~~~~~~~~~~~
 
-The result of *relaxed* operators are *implementation-dependent*, because the set of possible results may depend on properties of the host environment, such as its hardware.
+The results of *relaxed* operators are *implementation-dependent*, because the set of possible results may depend on properties of the host environment, such as its hardware.
 Technically, their behaviour is controlled by a set of *global parameters* to the semantics that an implementation can instantiate in different ways.
 These choices are fixed, that is, parameters are constant during the execution of any given program.
 
