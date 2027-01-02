@@ -45,7 +45,7 @@ $${grammar: {
   Blocalidx Bfieldidx Blabelidx
 }}
 
-:ref:`External indices <syntax-externidx>` are encoded by a distiguishing byte followed by an encoding of their respective value.
+:ref:`External indices <syntax-externidx>` are encoded by a distinguishing byte followed by an encoding of their respective value.
 
 $${grammar: Bexternidx}
 

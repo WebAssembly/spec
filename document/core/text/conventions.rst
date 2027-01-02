@@ -135,6 +135,6 @@ For example, the record ${idctxt: {}} is shorthand for an :ref:`identifier conte
 Lists
 ~~~~~
 
-:ref:`Lists <syntax-list>` are written as plain sequences, but with a restriction on the length of these sequence.
+:ref:`Lists <syntax-list>` are written as plain sequences, but with a restriction on the length of these sequences.
 
 $${grammar: Tlist}

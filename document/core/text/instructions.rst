@@ -94,7 +94,7 @@ $${grammar: Tblocktype_ Tblockinstr_/plain Tcatch_}
 .. _text-throw:
 .. _text-throw_ref:
 
-All other control instruction are represented verbatim.
+All other control instructions are represented verbatim.
 
 $${grammar: {Tplaininstr_/br Tplaininstr_/func-plain Tplaininstr_/exn}}
 

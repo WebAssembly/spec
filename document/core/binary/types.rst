@@ -205,6 +205,6 @@ $${grammar: Btabletype}
 External Types
 ~~~~~~~~~~~~~~
 
-:ref:`External types <syntax-externtype>` are encoded by a distiguishing byte followed by an encoding of the respective form of type.
+:ref:`External types <syntax-externtype>` are encoded by a distinguishing byte followed by an encoding of the respective form of type.
 
 $${grammar: Bexterntype}
